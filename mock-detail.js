@@ -59,6 +59,44 @@
       links: linksFor(q)
     };
   }
+  // ---- Shared parts API (used by the listening / reading practice pages) ----
+  // Build the same detail structure from normalized parts, so practice pages
+  // share the mock exam's granularity without duplicating the logic.
+  function buildParts(parts) {
+    const pseudo = { mockField: (parts && parts.field) || 'other' };
+    return {
+      reason: (parts && parts.reason) || '',
+      choices: ((parts && parts.choices) || []).map(c => ({
+        ko: c.ko, kana: c.kana || '', jp: c.jp || '', correct: !!c.correct,
+        reason: c.reason || choiceReason(pseudo, [c.ko, c.kana || '', c.jp || '', !!c.correct])
+      })),
+      tip: (parts && parts.tip) || tipFor(pseudo),
+      links: (parts && parts.links) || linksFor(pseudo)
+    };
+  }
+  // Split the practice pages' explanation text (built by study-explanations.js)
+  // into its rationale part and its per-question tip part.
+  function parsePractice(text) {
+    const t = String(text || '').replace(/^\u6b63\u89e3\u7406\u7531\u30fb\u4ed6\u306e\u9078\u629e\u80a2\uff1a/, '');
+    const m = t.match(/\n\n(?:\u805e\u304d\u53d6\u308a\u306e\u30dd\u30a4\u30f3\u30c8|\u8aad\u307f\u65b9\u306e\u30dd\u30a4\u30f3\u30c8)\uff1a/);
+    if (!m) return { reason: t.trim(), tip: '' };
+    return { reason: t.slice(0, m.index).trim(), tip: t.slice(m.index + m[0].length).trim() };
+  }
+  function detailHTML(d) {
+    const choices = d.choices.map(c =>
+      '<li class="' + (c.correct ? 'md-choice-ok' : 'md-choice-ng') + '"><span class="md-choice-mark">' + (c.correct ? '○' : '×') + '</span><span class="md-choice-body"><b>' + esc(c.ko) + '</b>' + (c.kana ? '（' + esc(c.kana) + '）' : '') + '：' + esc(c.jp) + '<br><small>' + esc(c.reason) + '</small></span></li>'
+    ).join('');
+    const links = d.links.map(l => '<a href="' + l[1] + '">' + l[0] + ' →</a>').join('');
+    return '<div class="md-sec"><h4>正解の根拠</h4><p>' + esc(d.reason) + '</p></div>'
+      + '<div class="md-sec"><h4>選択肢の解説</h4><ul class="md-choices">' + choices + '</ul></div>'
+      + (d.tip ? '<div class="md-sec"><h4>引っかけ・注意点</h4><p>' + esc(d.tip) + '</p></div>' : '')
+      + '<div class="md-links">' + links + '</div>';
+  }
+  function renderInto(el, d) {
+    if (!el) return;
+    el.innerHTML = '<article class="md-item">' + detailHTML(d) + '</article>';
+    el.hidden = false;
+  }
   function render(qs, answers) {
     const el = document.getElementById('mockDetailReview');
     if (!el) return;
@@ -72,19 +110,12 @@
       const head = q.listen
         ? '<div class="md-script">スクリプト：' + esc(q.ko) + '</div>'
         : '<div class="md-ko">' + esc(q.ko) + '</div>';
-      const choices = d.choices.map(c =>
-        '<li class="' + (c.correct ? 'md-choice-ok' : 'md-choice-ng') + '"><span class="md-choice-mark">' + (c.correct ? '○' : '×') + '</span><span class="md-choice-body"><b>' + esc(c.ko) + '</b>' + (c.kana ? '（' + esc(c.kana) + '）' : '') + '：' + esc(c.jp) + '<br><small>' + esc(c.reason) + '</small></span></li>'
-      ).join('');
-      const links = d.links.map(l => '<a href="' + l[1] + '">' + l[0] + ' →</a>').join('');
       return '<article class="md-item"><div class="md-head"><span class="md-no">第' + (n + 1) + '問</span><span class="md-field">' + esc(FIELD_LABELS[fieldOf(q)] || '') + '</span><span class="md-mark ' + markClass + '">' + mark + '</span></div>'
         + head
         + (q.kana && !q.listen ? '<div class="md-kana">' + esc(q.kana) + '</div>' : '')
         + '<div class="md-jp">' + esc(q.jp) + '</div>'
         + (correct ? '<div class="md-answer">正解：<b>' + esc(correct[0]) + '</b>（' + esc(correct[2]) + '）</div>' : '')
-        + '<div class="md-sec"><h4>正解の根拠</h4><p>' + esc(d.reason) + '</p></div>'
-        + '<div class="md-sec"><h4>選択肢の解説</h4><ul class="md-choices">' + choices + '</ul></div>'
-        + '<div class="md-sec"><h4>引っかけ・注意点</h4><p>' + esc(d.tip) + '</p></div>'
-        + '<div class="md-links">' + links + '</div></article>';
+        + detailHTML(d) + '</article>';
     }).join('');
     el.innerHTML = '<h3 class="md-title">全問の詳細解説</h3><p class="md-lead">解いた問題すべてについて、正解の根拠と選択肢ごとの解説を無料で表示しています。</p>' + items;
     el.classList.remove('hidden');
@@ -93,6 +124,8 @@
   if (typeof document !== 'undefined' && document.head) {
     const style = document.createElement('style');
     style.textContent = '#mockDetailReview{text-align:left;margin-top:18px}'
+      + '.practice-detail{text-align:left;margin-top:12px}.practice-detail .md-item{margin:0}'
+      + '.exam-review .md-item{margin:8px 0}'
       + '.md-title{font-size:19px;margin:0 0 4px;color:#0B2239}'
       + '.md-lead{font-size:13px;color:#5D7183;margin:0 0 12px}'
       + '.md-item{background:#fff;border:1px solid #E2DCCF;border-radius:14px;padding:14px 16px;margin:0 0 12px}'
@@ -117,6 +150,6 @@
       + '.md-links a{font-size:13px;font-weight:700;color:#17456E}';
     document.head.appendChild(style);
   }
-  const api = { build, render, splitNote, tipFor, linksFor };
+  const api = { build, render, splitNote, tipFor, linksFor, buildParts, parsePractice, detailHTML, renderInto };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.TopikMockDetail = api;
 })(typeof window === 'undefined' ? globalThis : window);
