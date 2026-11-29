@@ -140,6 +140,7 @@
       return '正解は「' + correct.ko + '」（' + correct.jp + '）です。「' + c.ko + '」は「' + c.jp + '」で、指す内容が異なります。';
     }
     if (ctx.field === 'grammar' && c.jp) return '「' + c.ko + '」は' + c.jp + 'という表現なので、この文には合いません。';
+    if (!c.jp) return '「' + c.ko + '」は、この文や質問の内容には合いません。';
     return '「' + c.ko + '」は「' + c.jp + '」という意味で、この文や質問の内容には合いません。';
   }
   function build(q) {
