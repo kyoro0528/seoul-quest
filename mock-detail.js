@@ -45,16 +45,110 @@
     };
     return L[fieldOf(q)] || L.other;
   }
-  function choiceReason(q, c) {
-    if (c[3]) return '正解です。';
-    if (fieldOf(q) === 'grammar') return '「' + c[0] + '」は' + c[2] + 'という表現なので、この文には合いません。';
-    return '「' + c[0] + '」は「' + c[2] + '」という意味で、この文や質問の内容には合いません。';
+  // ---- Question-specific choice reasons (v3) ----
+  // Reasons are built only from data the question already carries: the
+  // explanation prose (which often discusses each wrong choice), the note
+  // field, the passage/script text, and each choice's own Korean/kana/
+  // Japanese text. Nothing per-question is invented: when no specific
+  // ground is found, the reason falls back to a contrast with the correct
+  // choice, and only then to the old generic template.
+  function escapeReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function extractClause(text, ko, srcKo) {
+    if (!text || !ko) return '';
+    const base = String(ko).replace(/[.。]\s*$/, '');
+    const variants = [base];
+    const words = base.split(/\s+/);
+    if (words.length > 1) {
+      const last = words[words.length - 1];
+      // A shared final word (e.g. the verb that also appears in the passage)
+      // is not what distinguishes this choice, so do not extract on it.
+      if (last.length >= 3 && String(srcKo || '').indexOf(last) < 0) variants.push(last);
+    }
+    for (const v of variants) {
+      if (!v || v.length < 2) continue;
+      let from = 0;
+      while (true) {
+        const idx = text.indexOf(v, from);
+        if (idx < 0) break;
+        const sStart = Math.max(text.lastIndexOf('。', idx - 1), text.lastIndexOf('\n', idx - 1)) + 1;
+        const sEnd0 = text.indexOf('。', idx);
+        const sentence = text.slice(sStart, sEnd0 < 0 ? text.length : sEnd0);
+        if (sentence.indexOf('正解') >= 0 || sentence.indexOf('他の選択肢') >= 0) { from = idx + v.length; continue; }
+        let end = idx;
+        while (end < text.length && '、。\n'.indexOf(text[end]) < 0) end++;
+        const clause = text.slice(idx, end).trim();
+        if (!new RegExp('^' + escapeReg(v) + '(は|が|も)').test(clause) || clause.length < v.length + 3) { from = idx + v.length; continue; }
+        if (/(です|ます|ません|ない|なります|異なります|違います)$/.test(clause)) return clause + '。';
+        if (/の表現です$/.test(sentence) && !/表現$/.test(clause)) return clause + 'の表現です。';
+        if (/で$/.test(clause)) return clause + 'す。';
+        return clause + 'です。';
+      }
+    }
+    return '';
+  }
+  const DAY_TOKENS = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+  const PLACE_TOKENS = ['서울', '부산', '제주도', '도서관', '식당', '박물관', '은행', '학교', '시장', '약국', '병원', '공원', '영화관', '우체국', '회사', '카페', '호텔', '집'];
+  function tokensOf(text, list) { return list.filter(t => String(text || '').indexOf(t) >= 0); }
+  function timeTokens(text) {
+    const out = [];
+    const re = /(오전|오후)?\s*(열한|열두|다섯|여섯|일곱|여덟|아홉|한|두|세|네|열|일|이|삼|사|오|육|칠|팔|구|십|\d+)\s*시(\s*반)?/g;
+    let m;
+    const s = String(text || '');
+    while ((m = re.exec(s))) out.push(m[0].replace(/\s+/g, ''));
+    return out;
+  }
+  function elementDiff(ctx, c) {
+    const src = String((ctx && ctx.ko) || '');
+    if (!src) return '';
+    const ck = String(c.ko || '');
+    const dayC = tokensOf(ck, DAY_TOKENS), dayS = tokensOf(src, DAY_TOKENS);
+    if (dayC.length && dayS.length && !dayC.some(d => dayS.indexOf(d) >= 0)) return '内容は「' + dayS[0] + '」ですが、この選択肢は「' + dayC[0] + '」です。';
+    const timeC = timeTokens(ck), timeS = timeTokens(src);
+    if (timeC.length && timeS.length && !timeC.some(t => timeS.indexOf(t) >= 0)) return '時刻は「' + timeS.join('・') + '」ですが、この選択肢は「' + timeC[0] + '」です。';
+    const plC = tokensOf(ck, PLACE_TOKENS), plS = tokensOf(src, PLACE_TOKENS);
+    if (plC.length && plS.length && !plC.some(p => plS.indexOf(p) >= 0)) return '場所は本文・音声の「' + plS[0] + '」などですが、この選択肢は「' + plC[0] + '」です。';
+    return '';
+  }
+  function correctReason(ctx, c) {
+    if (!c.jp) return '正解です。';
+    const f = ctx.field;
+    if (f === 'grammar') return '正解です。「' + c.ko + '」は' + c.jp + 'で、この空欄に入ります。';
+    if (f === 'listening') return '正解です。「' + c.ko + '」は「' + c.jp + '」で、音声の内容に合います。';
+    if (f === 'reading') return '正解です。「' + c.ko + '」は「' + c.jp + '」で、本文の内容と一致します。';
+    if (f === 'vocabulary') return '正解です。「' + c.ko + '」は「' + c.jp + '」で、求められている意味・文に合います。';
+    return '正解です。「' + c.ko + '」は「' + c.jp + '」で、求められている内容に一致します。';
+  }
+  function reasonFor(ctx, c) {
+    const correct = ctx.correct || null;
+    if (c.correct) return correctReason(ctx, c);
+    const ex = extractClause(ctx.prose || '', c.ko, ctx.ko || '');
+    if (ex) return ex;
+    if (ctx.note && ctx.note.indexOf('数または単位が違います') >= 0 && correct && c.jp && correct.jp) {
+      return '「' + c.ko + '」は「' + c.jp + '」で、正解「' + correct.ko + '」（' + correct.jp + '）と数または単位が違います。';
+    }
+    if ((ctx.field === 'reading' || ctx.field === 'listening') && correct) {
+      const diff = elementDiff(ctx, c);
+      if (diff) return diff;
+    }
+    if (ctx.field === 'grammar' && c.jp && correct && correct.jp && correct.jp !== c.jp) {
+      return '「' + c.ko + '」は' + c.jp + '。ここで必要なのは「' + correct.ko + '」（' + correct.jp + '）です。';
+    }
+    if (correct && c.jp && correct.jp) {
+      if (ctx.field === 'listening') return '音声で聞こえたのは「' + correct.ko + '」（' + correct.jp + '）です。「' + c.ko + '」（' + c.jp + '）は別の内容です。';
+      if (ctx.field === 'reading') return '本文に合うのは「' + correct.ko + '」（' + correct.jp + '）です。「' + c.ko + '」（' + c.jp + '）は本文の内容と一致しません。';
+      if (ctx.field === 'vocabulary') return 'この文・質問に合うのは「' + correct.ko + '」（' + correct.jp + '）です。「' + c.ko + '」は「' + c.jp + '」という意味です。';
+      return '正解は「' + correct.ko + '」（' + correct.jp + '）です。「' + c.ko + '」は「' + c.jp + '」で、指す内容が異なります。';
+    }
+    if (ctx.field === 'grammar' && c.jp) return '「' + c.ko + '」は' + c.jp + 'という表現なので、この文には合いません。';
+    return '「' + c.ko + '」は「' + c.jp + '」という意味で、この文や質問の内容には合いません。';
   }
   function build(q) {
     const parts = splitNote(q && q.note);
+    const raw = ((q && q.choices) || []).map(c => ({ ko: c[0], kana: c[1], jp: c[2], correct: !!c[3] }));
+    const ctx = { field: fieldOf(q), ko: (q && q.ko) || '', jp: (q && q.jp) || '', prose: parts.reason, note: (q && q.note) || '', correct: raw.find(c => c.correct) || null };
     return {
       reason: parts.reason,
-      choices: ((q && q.choices) || []).map(c => ({ ko: c[0], kana: c[1], jp: c[2], correct: !!c[3], reason: choiceReason(q, c) })),
+      choices: raw.map(c => ({ ko: c.ko, kana: c.kana, jp: c.jp, correct: c.correct, reason: reasonFor(ctx, c) })),
       tip: tipFor(q),
       links: linksFor(q)
     };
@@ -64,11 +158,19 @@
   // share the mock exam's granularity without duplicating the logic.
   function buildParts(parts) {
     const pseudo = { mockField: (parts && parts.field) || 'other' };
+    const raw = ((parts && parts.choices) || []).map(c => ({ ko: c.ko, kana: c.kana || '', jp: c.jp || '', correct: !!c.correct, reason: c.reason || '' }));
+    const ctx = {
+      field: (parts && parts.field) || 'other',
+      ko: (parts && parts.ko) || '', jp: (parts && parts.jp) || '',
+      prose: (parts && parts.prose) || (parts && parts.reason) || '',
+      note: (parts && parts.note) || '',
+      correct: raw.find(c => c.correct) || null
+    };
     return {
       reason: (parts && parts.reason) || '',
-      choices: ((parts && parts.choices) || []).map(c => ({
-        ko: c.ko, kana: c.kana || '', jp: c.jp || '', correct: !!c.correct,
-        reason: c.reason || choiceReason(pseudo, [c.ko, c.kana || '', c.jp || '', !!c.correct])
+      choices: raw.map(c => ({
+        ko: c.ko, kana: c.kana, jp: c.jp, correct: c.correct,
+        reason: c.reason || reasonFor(ctx, c)
       })),
       tip: (parts && parts.tip) || tipFor(pseudo),
       links: (parts && parts.links) || linksFor(pseudo)
@@ -150,6 +252,6 @@
       + '.md-links a{font-size:13px;font-weight:700;color:#17456E}';
     document.head.appendChild(style);
   }
-  const api = { build, render, splitNote, tipFor, linksFor, buildParts, parsePractice, detailHTML, renderInto };
+  const api = { build, render, splitNote, tipFor, linksFor, buildParts, parsePractice, detailHTML, renderInto, reasonFor, extractClause, elementDiff };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.TopikMockDetail = api;
 })(typeof window === 'undefined' ? globalThis : window);
