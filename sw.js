@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v118';
+const CACHE_NAME = 'topik-study-v119';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=37', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=1',
@@ -12,6 +12,7 @@ const CORE_FILES = [
   '/topik1-listening', '/topik-guide', '/topik1-exam-results', '/exam-results.js?v=2', '/study-guides.css?v=4', '/next-learning.css?v=1', '/topik-schedule-2027', '/speaking-practice', '/speaking-phrases.js?v=1', '/speaking-practice.js?v=2', '/speaking-practice.css?v=2',
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=2',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=1',
+  '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=1',
   '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=2', '/home-design.css?v=4', '/design-system.css?v=2'
 ];
 

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B2239">
+<title>間違いノート｜間違えた問題をまとめて解き直し</title>
+<meta name="description" content="TOPIK I対策で間違えた問題だけを集めた間違いノート。聞き取り・読解・単語・文法の苦手項目を分野別に確認して、そのまま解き直せます。登録不要・無料。">
+<link rel="canonical" href="https://topik-study.pages.dev/mistakes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="間違いノート｜間違えた問題をまとめて解き直し">
+<meta property="og:description" content="間違えた問題だけを集めて解き直す。聞き取り・読解・単語・文法の苦手項目を分野別に確認できます。">
+<meta property="og:url" content="https://topik-study.pages.dev/mistakes"><meta property="og:image" content="https://images.pexels.com/videos/32531981/downtown-seoul-gyeongbokgung-gyeongbokgung-palace-korea-32531981.jpeg?auto=compress&cs=tinysrgb&w=1600"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="景福宮とソウルの街並み">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" href="./app-icon-192.png">
+<link rel="stylesheet" href="./mistakes.css?v=1">
+<meta property="og:site_name" content="TOPIK STUDY"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="間違いノート｜間違えた問題をまとめて解き直し"><meta name="twitter:description" content="間違えた問題だけを集めて解き直す。聞き取り・読解・単語・文法の苦手項目を分野別に確認できます。"><meta name="twitter:image" content="https://images.pexels.com/videos/32531981/downtown-seoul-gyeongbokgung-gyeongbokgung-palace-korea-32531981.jpeg?auto=compress&cs=tinysrgb&w=1600"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="./design-system.css?v=2"></head>
+<body><main class="app"><div class="page-band">
+<div class="eyebrow">MISTAKE NOTEBOOK</div>
+<h1>間違いノート</h1>
+<p>間違えた問題だけを集めた復習ノートです。分野ごとに確認して、そのまま解き直せます。正解できたらノートから外れていきます。</p></div>
+<p class="how"><b>使い方</b>　分野ごとの一覧から項目を選ぶと、その問題だけを各練習ページで解き直せます。「まとめて解き直す」なら分野の全項目を一度に始められます。聞き取り・読解は正解するとノートから消え、単語・文法は復習を重ねて定着すると消えます。</p>
+<p class="count" id="totalCount" aria-live="polite">記録を読み込んでいます</p>
+<div id="sections"></div>
+<section class="empty-state" id="emptyState" hidden>
+<img src="./mascot-hoya.svg" alt="" aria-hidden="true" width="72" height="72">
+<p class="empty-title">間違えた問題はまだありません</p>
+<p class="empty-text">練習で間違えた問題がここにたまります。まずは聞き取り・読解・単語・文法の練習から始めてみましょう。間違えても大丈夫、ここで解き直せば定着します。</p>
+<div class="btn-row">
+<a class="btn" href="./topik1-listening">聞き取りを練習</a>
+<a class="btn secondary" href="./topik1-reading">読解を練習</a>
+<a class="btn secondary" href="./topik1-vocabulary">単語を練習</a>
+<a class="btn secondary" href="./topik1-grammar">文法を練習</a>
+</div>
+</section>
+<noscript><p class="empty">間違いノートにはJavaScriptが必要です。JavaScriptを有効にしてください。</p></noscript>
+<section class="notes" aria-label="間違いノートについての注意">
+<p>対象は聞き取り・読解・単語・文法です。模試は問題ごとの記録を保存していないため、間違いノートの対象には含まれません。</p>
+<p>このノートは、この端末に保存された学習記録から自動で作られます。記録を消すとノートも空になります。</p>
+</section>
+<a class="sub" href="./topik1-listening">聞き取り練習へ →</a>
+<a class="sub" href="./topik1-reading">読解練習へ →</a>
+<a class="sub" href="./topik1-vocabulary">単語トレーニングへ →</a>
+<a class="sub" href="./topik1-grammar">文法ミニ問題へ →</a>
+<a class="sub" href="./">トップページへ戻る</a>
+</main>
+<script src="./learning-storage.js" data-topik-storage="1"></script>
+<script src="./vocab.js"></script>
+<script src="./vocab-extra.js"></script>
+<script src="./vocab-level2.js"></script>
+<script src="./mistakes.js?v=1"></script>
+</body></html>
