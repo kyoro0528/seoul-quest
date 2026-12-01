@@ -16,3 +16,12 @@
 .map-select button,.copy-text,.phrase-audio{min-height:48px}.map-select{gap:8px}.phrase-card{padding:18px}.phrase-translation{font-size:17px}.sources h2{font-size:20px}
 @media(max-width:520px){.travel-hub{padding:14px 16px;gap:7px}.travel-hub a{padding:11px 8px;min-height:116px}.travel-hub a[aria-current=page]{padding:10px 7px}.travel-hub strong{font-size:14px}.travel-hub small{font-size:11px}.travel-hero{padding:22px 18px}.travel-section{padding:24px 16px}.travel-section h2{font-size:21px}.prep-filter{padding:12px 16px}.map-select button{flex:1 1 45%;font-size:14px}.topbar{gap:12px;font-size:13px}.guide-nav a{font-size:13px;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.guide-nav{box-shadow:none}
+.travel-details{border:none;border-radius:0}
+.travel-hub a{border-color:transparent}
+.prep-card>a{border:none;background:#F5F1E6;border-radius:0}
+.prep-filter button{border-color:transparent;background:#F5F1E6}

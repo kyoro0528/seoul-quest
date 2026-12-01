@@ -2,3 +2,14 @@
 
 .guide-map{height:340px}.guide-map .leaflet-popup-content{text-align:left}
 .copy-text{min-height:44px;padding:10px 12px;border:1px solid #C9D8E8;border-radius:8px;background:#F7F3E9;color:#17456E;font:inherit;font-weight:700;cursor:pointer}.copy-status:empty{display:none}.copy-status{position:sticky;top:0;z-index:1100;margin:0;padding:10px 16px;background:#0B2239;color:white}.phrase-search{display:block;font-weight:800;margin:16px 0}.phrase-search input{display:block;width:100%;min-height:48px;margin-top:8px;padding:12px;border:1px solid #5D7183;border-radius:8px;font:inherit}.phrase-translation{font-weight:800;color:#0B2239}.phrase-card[hidden]{display:none}.sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.sign-grid article{background:#fff;border:1px solid #C9D8E8;border-radius:10px;padding:16px}.sign-grid strong{font-size:20px;color:#17456E}.sign-grid p{font-weight:800;margin:8px 0}.sign-grid small{color:#43586A}@media(max-width:480px){.sign-grid{grid-template-columns:1fr}}
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.area-card,.mini-check,.phrase-card,.sign-grid article{border:none;border-radius:0}
+.guide-map{border:none;border-radius:0}
+.copy-text{border:none;border-radius:0}
+.map-select button,#toggleTranslations,.phrase-audio{border:none;background:#EFEAE0;border-radius:0}
+.phrase-search input{border:none;background:#EFEAE0;border-radius:0}
+.mini-check details{border-radius:0}
+.travel-note{border-radius:0}

@@ -41,3 +41,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","
 .notes a{color:var(--blue)}
 .sub{display:block;text-align:center;color:var(--blue);text-decoration:none;font-weight:700;font-size:14px;padding:8px}
 .empty{margin:0 0 14px;font-size:14px;color:var(--blue)}
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.app{box-shadow:none}
+.how,.panel{border:none;box-shadow:none;border-radius:0}
+.chip{border-color:transparent}
+.mode-note{border:none;border-left:4px solid #C2A054;border-radius:0}
+.unit-badge{border-color:transparent}

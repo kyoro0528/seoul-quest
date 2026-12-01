@@ -3,3 +3,15 @@ button,input{font:inherit}button{cursor:pointer;min-height:48px}button:focus-vis
 .destination-builder>label{display:block;font-weight:700;margin:18px 0 8px}.destination-builder>input{box-sizing:border-box;width:100%;padding:15px;border:1px solid #a8bfc8;border-radius:12px;font-size:18px}.destination-builder>button{width:100%;padding:14px;border:0;border-radius:12px;background:#10314F;color:white;font-weight:700;margin:10px 0 16px}.destination-builder>button:disabled{background:#E2DCCF;color:#607785;cursor:default}#destinationPreview{border-radius:14px;background:#F7F3E9;padding:16px}#destinationKo{font-size:27px;line-height:1.6;color:#164c56;margin:0;word-break:keep-all;overflow-wrap:anywhere}#destinationJa,#destinationStatus{font-size:14px;color:#526d7a}
 #openReplies{align-self:center;margin-top:16px;border:1px solid #C9D8E8;background:#fff;color:#10314F;border-radius:12px;padding:12px 20px}#openReplies[hidden],#replyPanel[hidden]{display:none}.reply-view .message,.reply-view .size-control,.reply-view .show-actions{display:none}#replyPanel{width:100%;max-width:740px;box-sizing:border-box;margin:24px auto}#backToQuestion{background:#F7F3E9;border:1px solid #bdd4d5;border-radius:12px;color:#194b55;padding:10px 16px}#replyTitle{border:0;padding:0;font-size:clamp(26px,5vw,40px);line-height:1.5;margin:22px 0 8px}#replyQuestion{padding:14px;background:#F2EFE7;border-radius:12px;font-size:20px;overflow-wrap:anywhere}#replyOptions{display:grid;gap:12px}.reply-option{width:100%;text-align:left;padding:16px 20px;border:1px solid #C9D8E8;border-radius:14px;background:white;color:#142635;display:flex;flex-direction:column;gap:8px}.reply-option strong{font-size:clamp(23px,4vw,32px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.reply-option span{font-size:15px;color:#526c78}.reply-option[aria-pressed=true]{background:#EAF0F7;border:2px solid #18745e}#selectedReply:not(:empty){margin-top:20px;border-radius:14px;padding:18px;background:#EAF0F7}#selectedReply p{font-size:24px;font-weight:700;margin:8px 0}.reply-note{font-size:13px;color:#627b87;margin-top:24px}
 .quick-search{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.quick-search button,#resetFilters{padding:10px 14px;border:1px solid #C9D8E8;border-radius:12px;background:white;color:#17456E}#resetFilters[hidden]{display:none}
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.show-card{border:none;border-radius:0}
+.categories button{border-color:transparent;background:#F5F1E6}
+.show-actions button,.saved-tools button,.show-card .save-phrase{border:none;background:#EFEAE0;border-radius:0}
+.destination-builder>input{border:none;background:#EFEAE0;border-radius:0}
+#openReplies,#backToQuestion{border:none;background:#EFEAE0;border-radius:0}
+.quick-search button,#resetFilters{border:none;background:#EFEAE0;border-radius:0}
+.reply-option{border-color:transparent;background:#F5F1E6;border-radius:0}
+#destinationPreview,#replyQuestion{border-radius:0}
+#selectedReply:not(:empty){border-radius:0}
