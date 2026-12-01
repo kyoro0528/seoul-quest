@@ -62,3 +62,12 @@ a:focus-visible,button:focus-visible,.answer-input:focus-visible{outline:3px sol
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.app{box-shadow:none}
+.how,.panel{border:none;box-shadow:none;border-radius:0}
+.chip{border-color:transparent}
+.btn.secondary{border:none;background:#EFEAE0}
+.answer-input{border:none;background:#EFEAE0;border-radius:0}

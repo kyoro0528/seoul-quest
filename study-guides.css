@@ -67,3 +67,17 @@ section{background:transparent;border:0;border-top:1px solid var(--line);border-
 .score{border-radius:0}
 .related a{border:0;border-bottom:1px solid var(--line-soft);border-radius:0;box-shadow:none;padding:14px 2px}
 @media(hover:hover){.related a:hover{box-shadow:none;background:#F7F3E9}}
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.page{box-shadow:none}
+.back{border:none;background:#EFEAE0;box-shadow:none;border-radius:0}
+.toc,section,.card{box-shadow:none}
+.step{border:none;border-top:1px solid var(--line-soft)}
+.cta{border-radius:0}
+.cta.primary{box-shadow:none}
+.cta.secondary{border:none;background:#EFEAE0;box-shadow:none;border-radius:0}
+.related a{box-shadow:none}
+.tag{border-color:transparent}
+@media(hover:hover){.related a:hover{box-shadow:none}}

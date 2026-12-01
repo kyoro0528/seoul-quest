@@ -8,3 +8,12 @@ html{scroll-behavior:smooth}
 .button,.submit{transition:transform .12s ease}
 .button:active,.submit:active{transform:scale(.98)}
 }
+
+/* ---------- v122 borderless rollout: drop card frames and
+   shadows; separation is whitespace, surface tint and hairlines.
+   Pressed/selected state colours and feedback colours stay. ---------- */
+.card{border:none;border-radius:0}
+.back{border:none;background:#EFEAE0;border-radius:0}
+.summary{border-radius:0}
+.timeline li{border-radius:0}
+input,select,textarea{border:none;background:#EFEAE0;border-radius:0}
