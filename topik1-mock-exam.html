@@ -45,7 +45,7 @@ ul{list-style:none;padding:0;margin:22px 0}
 li{padding:11px 2px;border-bottom:1px solid var(--line)}
 li:first-child{border-top:2px solid var(--ink)}
 .note{border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;background:#F7F3E9}
-</style><link rel="stylesheet" href="./design-system.css?v=1"></head>
+</style><link rel="stylesheet" href="./design-system.css?v=3"></head>
 <body><main class="app"><div class="page-band">
 <div class="eyebrow">ORIGINAL MOCK EXAM</div>
 <h1>TOPIK I オリジナル模試</h1>
@@ -61,5 +61,16 @@ li:first-child{border-top:2px solid var(--ink)}
 <a class="cta" href="./#pastpapers">模試を始める（トップページの模試セクションへ）→</a>
 <a class="sub" href="./topik1-exam-results">公式サイトの公開過去問の結果を記録・分析する →</a>
 <a class="sub" href="./">トップページへ戻る</a>
-</main></body></html>
+</main>
+<style>
+/* ---------- v122 borderless rollout: drop the remaining card
+   frames and shadows on this page. Separation is whitespace,
+   surface tint and hairlines, matching the homepage v121 layer.
+   Functional colour is untouched. ---------- */
+.app{box-shadow:none}
+.cta{box-shadow:none;border-radius:0}
+.note{box-shadow:none}
+.eyebrow{border-color:transparent}
+</style>
+</body></html>
 

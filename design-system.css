@@ -26,8 +26,8 @@
   --ds-ink:#142635; --ds-text-2:#43586A; --ds-muted:#5D7183;
   --ds-line:#E2DCCF; --ds-line-soft:#EDE8DC; --ds-track:#EFEAE0;
   --ds-r-sm:12px; --ds-r-md:16px; --ds-r-lg:20px;
-  --ds-sh-card:0 1px 2px rgba(11,34,57,.05),0 12px 32px -12px rgba(11,34,57,.14);
-  --ds-sh-lift:0 2px 4px rgba(11,34,57,.06),0 22px 44px -16px rgba(11,34,57,.22);
+  --ds-sh-card:none;
+  --ds-sh-lift:none;
 }
 
 /* ---------- cross-page base polish ---------- */
