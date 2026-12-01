@@ -8,3 +8,6 @@
 .seo-reference th{background:#FAF8F3;color:#17456E;white-space:nowrap}
 .seo-reference td[lang=ko]{font-size:15px}
 @media(max-width:480px){.seo-reference summary{padding:14px}.seo-reference details>p{padding:12px 14px}.seo-reference-scroll{padding:0 10px 13px}}
+
+/* v122 borderless rollout: outer box frame off (table cell lines stay) */
+.seo-reference{border:none;border-radius:0}
