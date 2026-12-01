@@ -419,3 +419,134 @@ body.home-design .plan-card:nth-child(even):before{background:var(--hd-gold);box
 body.home-design .plan-card .go{color:var(--hd-gold-dk)}
 body.home-design .mock-go{color:var(--hd-gold-dk)}
 body.home-design .vocab-strip .exam-mark{color:var(--hd-gold-lt)}
+
+/* ---------- v121 borderless editorial: drop card frames, boxes and
+   shadows on the homepage only. Separation comes from whitespace and
+   surface-tint bands instead of borders; interactive tiles keep a
+   soft fill so they still read as tappable. Functional colour is
+   untouched (overdue panel border, gold today markers, quiz
+   right/wrong feedback, focus outlines). ---------- */
+body.home-design{--hd-sh-card:none;--hd-sh-lift:none}
+
+/* flat panels: white plane, no frame */
+body.home-design .heatmap-panel,
+body.home-design .forecast-panel,
+body.home-design .trial-card,
+body.home-design #accountSync{
+  background:var(--hd-surface);border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .continue-dashboard{
+  background:var(--hd-surface);border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .dash-card,
+body.home-design .streak-card{
+  background:#F5F1E6;border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .week-panel{
+  background:transparent;border:none;border-top:1px solid var(--hd-line-soft);
+  box-shadow:none;border-radius:0;padding:14px 2px 0;
+}
+body.home-design .card,
+body.home-design .intro-card,
+body.home-design .paper-card,
+body.home-design .answer-item,
+body.home-design .record-card,
+body.home-design .record-note{
+  border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .home-more{background:transparent;border:none;border-radius:0}
+body.home-design .review{border:none;border-radius:0}
+body.home-design .hoya-cameo{background:transparent;border:none;box-shadow:none;border-radius:0}
+
+/* stats on the navy band: transparent cells, hairline dividers */
+body.home-design .stats-grid li{
+  background:transparent;border:none;border-left:1px solid rgba(255,255,255,.16);
+  border-radius:0;box-shadow:none;padding:14px 6px;
+}
+body.home-design .stats-grid li:nth-child(3n+1){border-left:none}
+body.home-design .stats-grid li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.16)}
+body.home-design .stats-band .stats-num{color:#fff}
+body.home-design .stats-band .stats-label{color:#A9C3DC}
+
+/* interactive tiles on the off-white screens: flat white fill */
+body.home-design .menu-button,
+body.home-design .chapter,
+body.home-design .stage,
+body.home-design .word,
+body.home-design .vocab-link,
+body.home-design .home-entry-card,
+body.home-design .cur-unit,
+body.home-design .travel-shortcuts a{
+  background:var(--hd-surface);border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .guide-link{
+  background:var(--hd-surface);border:none;border-left:3px solid var(--hd-gold);
+  box-shadow:none;border-radius:0;
+}
+/* tiles on white bands (plan area / bento): warm tint fill */
+body.home-design .plan-card,
+body.home-design #home .purpose-grid a,
+body.home-design .tool-card{
+  background:#F5F1E6;border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .bento-tile{
+  background:#F7F3E9;border:none;box-shadow:none;border-radius:0;
+}
+body.home-design .travel-utility-card{background:var(--hd-surface);border:none;border-radius:0}
+body.home-design .seo-link{background:var(--hd-surface);border:none;box-shadow:none;border-radius:0}
+body.home-design .exam-stat{border:none;border-radius:0}
+body.home-design .level-line{border:none;background:#F5F1E6;border-radius:0}
+
+/* curriculum states without rings: tint + navy rule */
+body.home-design .cur-unit.current{
+  background:#EAF0F7;box-shadow:none;border-left:3px solid var(--hd-navy-700);
+}
+body.home-design .cur-unit.done{background:#F7FBF7}
+
+/* filled bands and controls: keep the fill, drop frame and shadow */
+body.home-design .exam-strip,
+body.home-design .past-paper-launch,
+body.home-design .subgame-banner,
+body.home-design .record-hero,
+body.home-design .past-hero,
+body.home-design .exam-countdown{border-radius:0}
+body.home-design #home .primary,
+body.home-design #home-beginner .primary,
+body.home-design #home-topik .primary,
+body.home-design #home-curriculum .primary,
+body.home-design #home-continue .primary,
+body.home-design #home-catalog .primary{border:none}
+body.home-design .today-start,
+body.home-design #home .today-start{border:none;box-shadow:none}
+body.home-design .home-action{border:none}
+body.home-design #home-continue .review button{border:none}
+body.home-design .trial-next,
+body.home-design .trial-cta{border:none}
+body.home-design .reco-btn{border:none}
+body.home-design .menu-back{background:#EFEAE0;border:none}
+body.home-design .pill{border-color:transparent;background:#F3ECDA}
+body.home-design .tab{border:none;background:#EFEAE0}
+body.home-design .bottom-nav{box-shadow:none}
+
+@media(hover:hover){
+  body.home-design .menu-button:hover,
+  body.home-design .chapter:hover,
+  body.home-design .stage:hover,
+  body.home-design .vocab-link:hover,
+  body.home-design a.home-entry-card:hover{
+    box-shadow:none;border-color:transparent;transform:none;background:#F5F1E6;
+  }
+  body.home-design .bento-tile:hover{
+    box-shadow:none;border-color:transparent;transform:none;background:#F1EAD8;
+  }
+  body.home-design #home .purpose-grid a:hover{
+    box-shadow:none;border-color:transparent;transform:none;background:#EFE7D2;
+  }
+  body.home-design .plan-card:hover{background:#EFE7D2}
+  body.home-design #home .primary:hover,
+  body.home-design #home-continue .primary:hover,
+  body.home-design .today-start:hover,
+  body.home-design .home-action:hover{
+    box-shadow:none;transform:none;
+  }
+}
