@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v122';
+const CACHE_NAME = 'topik-study-v123';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=38', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=2',
