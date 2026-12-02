@@ -198,6 +198,131 @@ g30:'-(으)면 안 돼요は禁止の決まった形です。空欄に入る形�
 };
 function validateGrammar(items){const ids=new Set(),errors=[];items.forEach(x=>{if(ids.has(x.id))errors.push(`${x.id}: ID重複`);ids.add(x.id);if(!x.q||!x.a||!x.ex||!x.jp||!GRAMMAR_EXPLANATIONS[x.id])errors.push(`${x.id}: 必須項目不足`);if(!Array.isArray(x.o)||x.o.length!==4||new Set(x.o).size!==4||!x.o.includes(x.a))errors.push(`${x.id}: 選択肢・正解不整合`)});if(items.length!==30)errors.push(`問題数: ${items.length}`);return errors}
 const GRAMMAR_ERRORS=validateGrammar(DATA);if(GRAMMAR_ERRORS.length)console.error('文法問題データの検査エラー',GRAMMAR_ERRORS);
+const GRAMMAR_QUIZZES={
+g01:[
+{q:'이 사람은 학생(　　)?',o:['입니까','입니다','갑니다','있습니까'],a:'입니까',why:'正解は입니까です。学生ですかと尋ねる疑問文なので、名詞の後には입니까?を使います。입니다は「〜です」で平叙文の形、갑니다は「行きます」、있습니까は「ありますか／いますか」で存在を尋ねる形です。',g:{'입니까':'〜ですか','입니다':'〜です','갑니다':'行きます','있습니까':'ありますか／いますか'}},
+{q:'저것은 제 책(　　).',o:['입니다','입니까','먹습니다','읽습니다'],a:'입니다',why:'正解は입니다です。「私の本です」と名詞で文を締める平叙文なので입니다を使います。입니까は「〜ですか」で疑問文の形、먹습니다は「食べます」、읽습니다は「読みます」で、どちらも動詞の文末形です。',g:{'입니다':'〜です','입니까':'〜ですか','먹습니다':'食べます','읽습니다':'読みます'}}
+],
+g02:[
+{q:'책(　　) 재미있어요.',o:['은','는','를','가'],a:'은',why:'正解は은です。책は子音で終わるので、話題を示す助詞は은になります。는は「〜は」で母音で終わる語の後に使う形、를は「〜を」で目的語、가は「〜が」で主語を示します。',g:{'은':'〜は','는':'〜は','를':'〜を','가':'〜が'}},
+{q:'고양이(　　) 귀여워요.',o:['는','은','를','에서'],a:'는',why:'正解は는です。고양이は母音で終わるので、話題を示す助詞は는になります。은は「〜は」で子音で終わる語の後に使う形、를は「〜を」で目的語、에서は「〜で」で動作の場所を示します。',g:{'는':'〜は','은':'〜は','를':'〜を','에서':'〜で／〜から'}}
+],
+g03:[
+{q:'눈(　　) 옵니다.',o:['이','가','를','는'],a:'이',why:'正解は이です。눈は子音で終わり、「雪が降る」の主語なので이を使います。가は「〜が」で母音で終わる語の後に使う形、를は「〜を」で目的語、는は「〜は」で話題を示します。',g:{'이':'〜が','가':'〜が','를':'〜を','는':'〜は'}},
+{q:'누구(　　) 왔어요?',o:['가','는','를','에'],a:'가',why:'正解は가です。「誰が来ましたか」と新しい情報の主語を尋ねる文なので가を使います。는は「〜は」で話題、를は「〜を」で目的語、에は「〜に」で行き先や時刻を示します。',g:{'가':'〜が','는':'〜は','를':'〜を','에':'〜に／〜へ'}}
+],
+g04:[
+{q:'밥(　　) 먹어요.',o:['을','를','이','은'],a:'을',why:'正解は을です。밥は子音で終わり、「ご飯を食べる」の目的語なので을を使います。를は「〜を」で母音で終わる語の後に使う形、이は「〜が」で主語、은は「〜は」で話題を示します。',g:{'을':'〜を','를':'〜を','이':'〜が','은':'〜は'}},
+{q:'음악(　　) 들어요.',o:['를','을','이','에서'],a:'를',why:'正解は를です。음악は母音で終わり、「音楽を聞く」の目的語なので를を使います。을は「〜を」で子音で終わる語の後に使う形、이は「〜が」で主語、에서は「〜で」で動作の場所を示します。',g:{'를':'〜を','을':'〜を','이':'〜が','에서':'〜で／〜から'}}
+],
+g05:[
+{q:'세 시(　　) 만나요.',o:['에','에서','를','와'],a:'에',why:'正解は에です。세 시は時刻なので、「3時に会います」の에を使います。에서は「〜で」で動作の場所、를は「〜を」で目的語、와は「〜と」で並列を示します。',g:{'에':'〜に（時刻）','에서':'〜で','를':'〜を','와':'〜と'}},
+{q:'고양이가 집(　　) 있어요.',o:['에','에서','를','도'],a:'에',why:'正解は에です。있어요は存在を表すので、存在する場所には에を使います。에서は「〜で」で動作を行う場所、를は「〜を」で目的語、도は「〜も」で追加を示します。',g:{'에':'〜に（存在する場所）','에서':'〜で','를':'〜を','도':'〜も'}}
+],
+g06:[
+{q:'어디(　　) 왔어요?',o:['에서','에','를','까지'],a:'에서',why:'正解は에서です。「どこから来ましたか」と出発点を尋ねる文なので에서を使います。에は「〜へ」で行き先、를は「〜を」で目的語、까지は「〜まで」で終点を示します。',g:{'에서':'〜から','에':'〜へ／〜に','를':'〜を','까지':'〜まで'}},
+{q:'공원(　　) 운동해요.',o:['에서','에','에게','의'],a:'에서',why:'正解は에서です。운동해요は動作なので、動作を行う場所には에서を使います。에は「〜に」で行き先や存在する場所、에게は「〜に」で相手、의は「〜の」で所有を示します。',g:{'에서':'〜で','에':'〜に','에게':'〜に（相手）','의':'〜の'}}
+],
+g07:[
+{q:'책(　　) 공책을 샀어요.',o:['과','와','부터','보다'],a:'과',why:'正解は과です。책は子音で終わるので、名詞を並べる助詞は과になります。와は「〜と」で母音で終わる語の後に使う形、부터は「〜から」で始点、보다は「〜より」で比較を示します。',g:{'과':'〜と','와':'〜と','부터':'〜から','보다':'〜より'}},
+{q:'사과(　　) 배를 먹어요.',o:['와','과','만','도'],a:'와',why:'正解は와です。사과は母音で終わるので、名詞を並べる助詞は와になります。과は「〜と」で子音で終わる語の後に使う形、만は「〜だけ」で限定、도は「〜も」で追加を示します。',g:{'와':'〜と','과':'〜と','만':'〜だけ','도':'〜も'}}
+],
+g08:[
+{q:'형(　　) 운동을 좋아해요.',o:['도','를','에서','만'],a:'도',why:'正解は도です。「兄も運動が好きです」と、ほかの人と同じ内容を追加する文なので도を使います。를は「〜を」で目的語、에서は「〜で」で動作の場所、만は「〜だけ」で限定を示します。',g:{'도':'〜も','를':'〜を','에서':'〜で','만':'〜だけ'}},
+{q:'주말(　　) 일해요.',o:['도','를','까지','에서'],a:'도',why:'正解は도です。「週末も働きます」と、平日に加えて週末も同じだという文なので도を使います。를は「〜を」で目的語、까지は「〜まで」で終点、에서は「〜で」で動作の場所を示します。',g:{'도':'〜も','를':'〜を','까지':'〜まで','에서':'〜で'}}
+],
+g09:[
+{q:'이것은 선생님(　　) 책입니다.',o:['의','를','와','에서'],a:'의',why:'正解は의です。「先生の本」という所有関係を示すので의を使います。를は「〜を」で目的語、와は「〜と」で並列、에서は「〜で」で動作の場所を示します。',g:{'의':'〜の','를':'〜を','와':'〜と','에서':'〜で'}},
+{q:'우리 학교(　　) 도서관은 커요.',o:['의','가','를','부터'],a:'의',why:'正解は의です。「私たちの学校の図書館」という所属関係を示すので의を使います。가は「〜が」で主語、를は「〜を」で目的語、부터は「〜から」で始点を示します。',g:{'의':'〜の','가':'〜が','를':'〜を','부터':'〜から'}}
+],
+g10:[
+{q:'아침 아홉 시(　　) 공부해요.',o:['부터','까지','에서','하고'],a:'부터',why:'正解は부터です。「朝9時から勉強します」と時間の始点を示すので부터を使います。까지は「〜まで」で終点、에서は「〜で」で場所、하고は「〜と」で並列を示します。',g:{'부터':'〜から','까지':'〜まで','에서':'〜で','하고':'〜と'}},
+{q:'집에서 학교(　　) 걸어가요.',o:['까지','부터','에서','보다'],a:'까지',why:'正解は까지です。집에서と対になり、「家から学校まで」という場所の終点を示すので까지を使います。부터は「〜から」で始点、에서は「〜から」で出発点、보다は「〜より」で比較を示します。',g:{'까지':'〜まで','부터':'〜から','에서':'〜から','보다':'〜より'}}
+],
+g11:[
+{q:'친구를 만나(　　).',o:['아요','어요','지만','으면'],a:'아요',why:'正解は아요です。만나다の語幹の母音はㅏなので아요が付いて만나요になります。어요は「〜します」でㅏ・ㅗ以外の語幹に付く形、지만は「〜ですが」で対比、으면は「〜なら」で条件を示します。',g:{'아요':'〜します','어요':'〜します','지만':'〜ですが','으면':'〜なら'}},
+{q:'한국어를 공부(　　).',o:['해요','아요','어요','지만'],a:'해요',why:'正解は해요です。공부하다は하다動詞なので、아요／어요ではなく해요が付いて공부해요になります。아요は「〜します」でㅏ・ㅗの語幹に付く形、어요は「〜します」でそれ以外の語幹に付く形、지만は「〜ですが」で対比を示します。',g:{'해요':'〜します','아요':'〜します','어요':'〜します','지만':'〜ですが'}}
+],
+g12:[
+{q:'책을 읽(　　).',o:['습니다','어요','세요','지만'],a:'습니다',why:'正解は습니다です。읽다は子音で終わる語幹なので습니다が付いて읽습니다になります。어요は「〜します」で会話体、세요は「〜してください」で依頼、지만は「〜ですが」で対比を示します。',g:{'습니다':'〜します','어요':'〜します','세요':'〜してください','지만':'〜ですが'}},
+{q:'영화를 봅(　　).',o:['니다','어요','세요','어서'],a:'니다',why:'正解は니다です。보다は母音で終わる語幹なのでㅂ니다が付いて봅니다になります。어요は「〜します」で会話体、세요は「〜してください」で依頼、어서は「〜ので」で理由を示します。',g:{'니다':'〜します','어요':'〜します','세요':'〜してください','어서':'〜ので'}}
+],
+g13:[
+{q:'오늘 아침에 일찍 일어났(　　).',o:['어요','을까요','고','으면'],a:'어요',why:'正解は어요です。일어났어요で「今朝早く起きました」という過去の文になります。을까요は「〜しましょうか」で提案、고は「〜して」で並列、으면は「〜なら」で条件を示します。',g:{'어요':'〜しました','을까요':'〜しましょうか','고':'〜して','으면':'〜なら'}},
+{q:'어제 도서관에서 책을 읽(　　).',o:['었어요','어요','을 거예요','고 싶어요'],a:'었어요',why:'正解は었어요です。어제という過去を示す語があり、읽다の過去形は읽었어요です。어요は「〜します」で現在形、을 거예요は「〜する予定です」で未来、고 싶어요は「〜したいです」で希望を示します。',g:{'었어요':'〜しました','어요':'〜します','을 거예요':'〜する予定です','고 싶어요':'〜したいです'}}
+],
+g14:[
+{q:'내년에 한국에서 살 (　　).',o:['거예요','수 있어요','적이 있어요','주세요'],a:'거예요',why:'正解は거예요です。살 거예요で「来年韓国で住む予定です」というこれからの予定を表します。수 있어요は「〜できます」で可能、적이 있어요は「〜したことがあります」で経験、주세요は「〜してください」で依頼を示します。',g:{'거예요':'〜する予定です','수 있어요':'〜できます','적이 있어요':'〜したことがあります','주세요':'〜してください'}},
+{q:'내일 날씨가 좋을 (　　).',o:['거예요','때문이에요','싶어요','마세요'],a:'거예요',why:'正解は거예요です。좋을 거예요で「明日は天気がよいでしょう」という推測を表します。때문이에요は「〜のせいです」で理由、싶어요は「〜したいです」で希望、마세요は「〜しないでください」で禁止を示します。',g:{'거예요':'〜でしょう','때문이에요':'〜のせいです','싶어요':'〜したいです','마세요':'〜しないでください'}}
+],
+g15:[
+{q:'한국 친구를 만나고 (　　).',o:['싶어요','주세요','있어요','마세요'],a:'싶어요',why:'正解は싶어요です。만나고 싶어요で「韓国の友達に会いたいです」という話し手の希望を表します。주세요は「〜してください」で依頼、있어요は「あります／います」で存在、마세요は「〜しないでください」で禁止を示します。',g:{'싶어요':'〜したいです','주세요':'〜してください','있어요':'あります／います','마세요':'〜しないでください'}},
+{q:'내년에 한국에 가고 (　　).',o:['싶어요','있어요','주세요','보세요'],a:'싶어요',why:'正解は싶어요です。가고 싶어요で「来年韓国へ行きたいです」という希望を表します。있어요は「あります／います」で存在、주세요は「〜してください」で依頼、보세요は「〜してみてください」で試行の依頼を示します。',g:{'싶어요':'〜したいです','있어요':'あります／います','주세요':'〜してください','보세요':'〜してみてください'}}
+],
+g16:[
+{q:'조금 기다리(　　).',o:['세요','으세요','을까요','지만'],a:'세요',why:'正解は세요です。기다리다は母音で終わる語幹なので세요が付いて기다리세요になります。으세요は「〜してください」で子音で終わる語幹に付く形、을까요は「〜しましょうか」で提案、지만は「〜ですが」で対比を示します。',g:{'세요':'〜してください','으세요':'〜してください','을까요':'〜しましょうか','지만':'〜ですが'}},
+{q:'천천히 말하(　　).',o:['세요','으세요','었어요','고'],a:'세요',why:'正解は세요です。말하다は하다動詞なので세요が付いて말하세요になります。으세요は「〜してください」で子音で終わる語幹に付く形、었어요は「〜しました」で過去、고は「〜して」で並列を示します。',g:{'세요':'〜してください','으세요':'〜してください','었어요':'〜しました','고':'〜して'}}
+],
+g17:[
+{q:'수업 시간에 떠들지 (　　).',o:['마세요','주세요','싶어요','있어요'],a:'마세요',why:'正解は마세요です。떠들지 마세요で「授業中に騒がないでください」という制止を表します。주세요は「〜してください」で依頼、싶어요は「〜したいです」で希望、있어요は「あります／います」で存在を示します。',g:{'마세요':'〜しないでください','주세요':'〜してください','싶어요':'〜したいです','있어요':'あります／います'}},
+{q:'여기에서 담배를 피우지 (　　).',o:['마세요','주세요','보세요','있어요'],a:'마세요',why:'正解は마세요です。피우지 마세요で「ここでたばこを吸わないでください」という禁止を表します。주세요は「〜してください」で依頼、보세요は「〜してみてください」で試行の依頼、있어요は「あります／います」で存在を示します。',g:{'마세요':'〜しないでください','주세요':'〜してください','보세요':'〜してみてください','있어요':'あります／います'}}
+],
+g18:[
+{q:'이것을 읽어 (　　).',o:['주세요','마세요','있어요','싶어요'],a:'주세요',why:'正解は주세요です。읽어 주세요で「これを読んでください」という依頼を表します。마세요は「〜しないでください」で禁止、있어요は「あります／います」で存在、싶어요は「〜したいです」で希望を示します。',g:{'주세요':'〜してください','마세요':'〜しないでください','있어요':'あります／います','싶어요':'〜したいです'}},
+{q:'창문을 닫아 (　　).',o:['주세요','마세요','보세요','있어요'],a:'주세요',why:'正解は주세요です。닫아 주세요で「窓を閉めてください」という依頼を表します。마세요は「〜しないでください」で禁止、보세요は「〜してみてください」で試行の依頼、있어요は「あります／います」で存在を示します。',g:{'주세요':'〜してください','마세요':'〜しないでください','보세요':'〜してみてください','있어요':'あります／います'}}
+],
+g19:[
+{q:'같이 밥을 먹(　　)?',o:['을까요','까요','게요','어서'],a:'을까요',why:'正解は을까요です。먹다は子音で終わる語幹なので을까요が付いて먹을까요?になります。까요は「〜しましょうか」で母音で終わる語幹に付く形、게요は「〜しますね」で話し手の意思、어서は「〜ので」で理由を示します。',g:{'을까요':'〜しましょうか','까요':'〜しましょうか','게요':'〜しますね','어서':'〜ので'}},
+{q:'지금 시작할(　　)?',o:['까요','게요','지만','고'],a:'까요',why:'正解は까요です。시작할까요?で「今始めましょうか」と相手に提案する文になります。게요は「〜しますね」で話し手自身の意思、지만は「〜ですが」で対比、고は「〜して」で並列を示します。',g:{'까요':'〜しましょうか','게요':'〜しますね','지만':'〜ですが','고':'〜して'}}
+],
+g20:[
+{q:'같이 책을 읽(　　).',o:['읍시다','시다','세요','니다'],a:'읍시다',why:'正解は읍시다です。읽다は子音で終わる語幹なので읍시다が付いて읽읍시다になります。세요は「〜してください」で依頼、니다は「〜します」で叙述の形です。시다だけでは母音で終わる語幹に付く形の一部で、この文には合いません。',g:{'읍시다':'〜しましょう','시다':'〜しましょう','세요':'〜してください','니다':'〜します'}},
+{q:'같이 공원에 가(　　).',o:['ㅂ시다','읍시다','세요','어요'],a:'ㅂ시다',why:'正解はㅂ시다です。가다は母音で終わる語幹なのでㅂ시다が付いて갑시다になります。읍시다は「〜しましょう」で子音で終わる語幹に付く形、세요は「〜してください」で依頼、어요は「〜します」で通常の丁寧形を示します。',g:{'ㅂ시다':'〜しましょう','읍시다':'〜しましょう','세요':'〜してください','어요':'〜します'}}
+],
+g21:[
+{q:'이 방은 크(　　) 깨끗해요.',o:['고','지만','니까','거나'],a:'고',why:'正解は고です。「この部屋は広くてきれいです」と二つの状態を並べる文なので고を使います。지만は「〜ですが」で対比、니까は「〜ので」で理由、거나は「〜か」で選択を示します。',g:{'고':'〜て（並列）','지만':'〜ですが','니까':'〜ので','거나':'〜か'}},
+{q:'손을 씻(　　) 밥을 먹어요.',o:['고','지만','으면','서'],a:'고',why:'正解は고です。「手を洗ってご飯を食べます」と動作の順序をつなぐ文なので고を使います。지만は「〜ですが」で対比、으면は「〜なら」で条件、서は「〜ので」で理由・順序を示します。',g:{'고':'〜て（順序）','지만':'〜ですが','으면':'〜なら','서':'〜ので'}}
+],
+g22:[
+{q:'한국어는 어렵(　　) 재미있어요.',o:['지만','고','어서','거나'],a:'지만',why:'正解は지만です。「韓国語は難しいですが面白いです」と反対方向の内容をつなぐ文なので지만を使います。고は「〜て」で並列、어서は「〜ので」で理由、거나は「〜か」で選択を示します。',g:{'지만':'〜ですが','고':'〜て','어서':'〜ので','거나':'〜か'}},
+{q:'이 가방은 작(　　) 가벼워요.',o:['지만','고','니까','면'],a:'지만',why:'正解は지만です。「このかばんは小さいですが軽いです」と対比の内容をつなぐ文なので지만を使います。고は「〜て」で並列、니까は「〜ので」で理由、면は「〜なら」で条件を示します。',g:{'지만':'〜ですが','고':'〜て','니까':'〜ので','면':'〜なら'}}
+],
+g23:[
+{q:'날씨가 추(　　) 창문을 닫았어요.',o:['워서','지만','면','도'],a:'워서',why:'正解は워서です。추워서で「寒いので窓を閉めました」という理由を表します。지만は「〜ですが」で対比、면は「〜なら」で条件、도は「〜も」で追加を示します。',g:{'워서':'〜ので','지만':'〜ですが','면':'〜なら','도':'〜も'}},
+{q:'친구를 만나(　　) 같이 커피를 마셨어요.',o:['서','지만','면','고'],a:'서',why:'正解は서です。만나서で「友達に会って、一緒にコーヒーを飲みました」という順序を表します。지만は「〜ですが」で対比、면は「〜なら」で条件、고は「〜て」で単なる並列を示します。',g:{'서':'〜て（順序）','지만':'〜ですが','면':'〜なら','고':'〜て'}}
+],
+g24:[
+{q:'시간이 없(　　) 빨리 가세요.',o:['으니까','니까','지만','거나'],a:'으니까',why:'正解は으니까です。없다は子音で終わる語幹なので、없으니까という形で後ろの命令「早く行ってください」の理由を表します。니까は「〜ので」で母音で終わる語幹に付く形、지만は「〜ですが」で対比、거나は「〜か」で選択を示します。',g:{'으니까':'〜ので','니까':'〜ので','지만':'〜ですが','거나':'〜か'}},
+{q:'날씨가 좋(　　) 산에 갑시다.',o:['으니까','지만','고','서'],a:'으니까',why:'正解は으니까です。좋다は子音で終わるので으니까が付いて좋으니까になり、後ろの提案「山へ行きましょう」の理由を表します。지만は「〜ですが」で対比、고は「〜て」で並列、서は「〜ので」で理由を表します。ただし서は勧誘の理由には通常使いません。',g:{'으니까':'〜ので','지만':'〜ですが','고':'〜て','서':'〜ので'}}
+],
+g25:[
+{q:'시간이 있(　　) 같이 가요.',o:['으면','면','고','지만'],a:'으면',why:'正解は으면です。있다は子音で終わるので으면が付いて있으면になり、「時間があれば」という条件を表します。면は「〜なら」で母音で終わる語幹に付く形、고は「〜て」で並列、지만は「〜ですが」で対比を示します。',g:{'으면':'〜なら','면':'〜なら','고':'〜て','지만':'〜ですが'}},
+{q:'비가 오(　　) 집에서 쉬어요.',o:['면','고','서','지만'],a:'면',why:'正解は면です。오다は母音で終わる語幹なので면が付いて오면になり、「雨が降れば」という条件を表します。고は「〜て」で並列、서は「〜ので」で理由・順序、지만は「〜ですが」で対比を示します。',g:{'면':'〜なら','고':'〜て','서':'〜ので','지만':'〜ですが'}}
+],
+g26:[
+{q:'어제(　　) 오늘이 더 추워요.',o:['보다','부터','까지','하고'],a:'보다',why:'正解は보다です。「昨日より今日のほうが寒いです」と比べる基準を示すので보다を使います。부터は「〜から」で始点、까지は「〜まで」で終点、하고は「〜と」で並列を示します。',g:{'보다':'〜より','부터':'〜から','까지':'〜まで','하고':'〜と'}},
+{q:'커피(　　) 차를 좋아해요.',o:['보다','에서','까지','부터'],a:'보다',why:'正解は보다です。「コーヒーよりお茶が好きです」と比べる基準を示すので보다を使います。에서は「〜で」で動作の場所、까지は「〜まで」で終点、부터は「〜から」で始点を示します。',g:{'보다':'〜より','에서':'〜で','까지':'〜まで','부터':'〜から'}}
+],
+g27:[
+{q:'일 년 중에서 팔월이 (　　) 더워요.',o:['제일','같이','다시','아직'],a:'제일',why:'正解は제일です。중에서と共に使い「一年の中で八月がいちばん暑いです」という最上級を表します。같이は「一緒に」、다시は「再び」、아직は「まだ」で、最上級にはなりません。',g:{'제일':'いちばん','같이':'一緒に','다시':'再び','아직':'まだ'}},
+{q:'우리 반에서 민준 씨가 (　　) 커요.',o:['가장','같이','아직','다시'],a:'가장',why:'正解は가장です。반에서という範囲の中で「ミンジュンさんが最も大きいです」という最上級を表します。같이は「一緒に」、아직は「まだ」、다시は「再び」で、最上級にはなりません。',g:{'가장':'最も','같이':'一緒に','아직':'まだ','다시':'再び'}}
+],
+g28:[
+{q:'저는 김치를 먹을 수 (　　). 너무 매워요.',o:['없어요','있어요','싶어요','주세요'],a:'없어요',why:'正解は없어요です。「辛すぎてキムチを食べることができません」と不可能を表すので수 없어요を使います。있어요は「できます」で可能、싶어요は「〜したいです」で希望、주세요は「〜してください」で依頼を示します。',g:{'없어요':'できません','있어요':'できます','싶어요':'〜したいです','주세요':'〜してください'}},
+{q:'민준 씨는 일본어를 할 수 (　　).',o:['있어요','싶어요','마세요','주세요'],a:'있어요',why:'正解は있어요です。할 수 있어요で「ミンジュンさんは日本語を話すことができます」という能力を表します。싶어요は「〜したいです」で希望、마세요は「〜しないでください」で禁止、주세요は「〜してください」で依頼を示します。',g:{'있어요':'できます','싶어요':'〜したいです','마세요':'〜しないでください','주세요':'〜してください'}}
+],
+g29:[
+{q:'이것을 먹어도 (　　)?',o:['돼요','마세요','싶어요','없어요'],a:'돼요',why:'正解は돼요です。먹어도 돼요?で「これを食べてもいいですか」と許可を求める文になります。마세요は「〜しないでください」で禁止、싶어요は「〜したいです」で希望、없어요は「できません」の一部で許可にはなりません。',g:{'돼요':'〜してもいいです','마세요':'〜しないでください','싶어요':'〜したいです','없어요':'ありません／できません'}},
+{q:'조금 늦어도 (　　).',o:['돼요','마세요','있어요','싶어요'],a:'돼요',why:'正解は돼요です。늦어도 돼요で「少し遅れてもいいです」という許可を表します。마세요は「〜しないでください」で禁止、있어요は「あります／います」で存在、싶어요は「〜したいです」で希望を示します。',g:{'돼요':'〜してもいいです','마세요':'〜しないでください','있어요':'あります／います','싶어요':'〜したいです'}}
+],
+g30:[
+{q:'도서관에서 떠들(　　) 안 돼요.',o:['면','고','지만','서'],a:'면',why:'正解は면です。떠들면 안 돼요で「図書館で騒いではいけません」という禁止の決まった形になります。고は「〜て」で並列、지만は「〜ですが」で対比、서は「〜ので」で理由を示します。',g:{'면':'〜すると','고':'〜て','지만':'〜ですが','서':'〜ので'}},
+{q:'여기에 주차하(　　) 안 돼요.',o:['면','고','니까','거나'],a:'면',why:'正解は면です。주차하면 안 돼요で「ここに駐車してはいけません」という禁止の決まった形になります。고は「〜て」で並列、니까は「〜ので」で理由、거나は「〜か」で選択を示します。',g:{'면':'〜すると','고':'〜て','니까':'〜ので','거나':'〜か'}}
+]
+};
+function grammarQuestions(x){return [{q:x.q,o:x.o,a:x.a,why:GRAMMAR_EXPLANATIONS[x.id]},...((GRAMMAR_QUIZZES[x.id]||[]).map(v=>({q:v.q,o:v.o,a:v.a,why:v.why,g:v.g})))]}
+function validateGrammarQuizzes(items){const errors=[];items.forEach(x=>{const vs=GRAMMAR_QUIZZES[x.id]||[];if(vs.length!==2)errors.push(`${x.id}: 追加問題が2問ではありません（${vs.length}問）`);vs.forEach((v,i)=>{if(!v.q||!v.a||!v.why)errors.push(`${x.id}#${i+2}: 必須項目不足`);if(!Array.isArray(v.o)||v.o.length!==4||new Set(v.o).size!==4||!v.o.includes(v.a))errors.push(`${x.id}#${i+2}: 選択肢・正解不整合`);v.o.forEach(c=>{if(!v.g||!v.g[c])errors.push(`${x.id}#${i+2}: 選択肢「${c}」の訳がありません`)})})});return errors}
+const GRAMMAR_QUIZ_ERRORS=validateGrammarQuizzes(DATA);if(GRAMMAR_QUIZ_ERRORS.length)console.error('文法追加問題データの検査エラー',GRAMMAR_QUIZ_ERRORS);
 DATA.forEach(x=>{const n=Number(x.id.slice(1));x.level=n<=16?'1級':'2級';x.field='文法';x.difficulty=n<=10?'基礎':n<=22?'標準':'応用';x.e=TopikExplanations.grammar({...x,e:GRAMMAR_EXPLANATIONS[x.id]})});
 const GROUPS=['すべて','助詞','活用','時制','表現','接続','比較','基本'],$=s=>document.querySelector(s);let active='すべて';
 const UP=new URLSearchParams(location.search);const scopedIds=(UP.get('ids')||'').split(',').map(v=>v.trim()).filter(Boolean);const itemParam=(UP.get('item')||'').trim().toLowerCase();if(itemParam&&!scopedIds.length&&DATA.some(x=>x.id===itemParam))scopedIds.push(itemParam);const scopedSet=new Set(scopedIds);const unitLabel=UP.get('unit')||'';const scopedActive=scopedSet.size>0&&DATA.some(x=>scopedSet.has(x.id));
@@ -219,11 +344,11 @@ function filters(){GROUPS.forEach(g=>{const b=document.createElement('button');b
 function buildToc(){const done=mastered(),wrap=$('#tocGroups');if(!wrap)return;wrap.innerHTML='';GROUPS.slice(1).forEach(g=>{const items=DATA.filter(x=>x.g===g&&(!scopedActive||scopedSet.has(x.id)));if(!items.length)return;const div=document.createElement('div');div.className='toc-group';div.innerHTML=`<span class="toc-group-name">${g}</span>`+items.map(x=>`<button type="button" class="toc-item" data-toc="${x.id}">${x.f}<span class="toc-done">${done.has(x.id)?' <span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':''}</span></button>`).join('');div.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>tocJump(b.dataset.toc));wrap.append(div)})}
 function tocJump(id){active='すべて';$('#search').value='';$('#levelFilter').value='すべて';$('#difficultyFilter').value='すべて';filtersRefresh();render();const el=document.getElementById('grammar-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){const query=$('#search').value.trim().toLowerCase(),level=$('#levelFilter').value,difficulty=$('#difficultyFilter').value,done=mastered(),rows=DATA.filter(x=>(!scopedActive||scopedSet.has(x.id))&&(active==='すべて'||x.g===active)&&(level==='すべて'||x.level===level)&&(difficulty==='すべて'||x.difficulty===difficulty)&&(!query||[x.f,x.m,x.r,x.ex,x.jp].join(' ').toLowerCase().includes(query)));$('#mastered').textContent=done.size;$('#list').innerHTML='';$('#empty').style.display=rows.length?'none':'block';rows.forEach(x=>{$('#list').append(card(x,done.has(x.id)))})}
-function card(x,isDone){const el=document.createElement('article');el.className='card';el.id='grammar-'+x.id;el.innerHTML=`<div class="card-head"><span class="num">${x.id.slice(1)}</span><div><span class="group">${x.level} · ${x.field} · ${x.difficulty} · ${x.g}</span><h2 class="form">${x.f}</h2><div class="meaning">${x.m}</div></div><span class="done">${isDone?'<span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':''}</span></div><div class="body"><div class="rule">${x.r}</div><p class="example" lang="ko">${x.ex}</p><div class="actions"><button class="small-btn sound">🔊 音声</button><button class="small-btn reveal">日本語訳を見る</button><button class="small-btn quiz-toggle">1問解く</button></div><p class="translation">${x.jp}</p><div class="quiz"><p lang="ko">${x.q}</p><div class="options"></div><div class="feedback"></div></div></div>`;el.querySelector('.sound').onclick=()=>speak(x);el.querySelector('.reveal').onclick=e=>{const p=el.querySelector('.translation');p.classList.toggle('show');e.currentTarget.textContent=p.classList.contains('show')?'日本語訳を隠す':'日本語訳を見る';if(p.classList.contains('show'))send('translation_reveal',{grammar_id:x.id})};el.querySelector('.quiz-toggle').onclick=()=>{const q=el.querySelector('.quiz');q.classList.toggle('show');if(q.classList.contains('show')&&!q.dataset.ready)makeQuiz(el,x)};return el}
-function makeQuiz(el,x){const area=el.querySelector('.quiz'),box=el.querySelector('.options');area.dataset.ready='1';shuffle(x.o).forEach(v=>{const b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>answer(el,x,b,v);box.append(b)})}
+function card(x,isDone){const el=document.createElement('article');el.className='card';el.id='grammar-'+x.id;el.innerHTML=`<div class="card-head"><span class="num">${x.id.slice(1)}</span><div><span class="group">${x.level} · ${x.field} · ${x.difficulty} · ${x.g}</span><h2 class="form">${x.f}</h2><div class="meaning">${x.m}</div></div><span class="done">${isDone?'<span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':''}</span></div><div class="body"><div class="rule">${x.r}</div><p class="example" lang="ko">${x.ex}</p><div class="actions"><button class="small-btn sound">🔊 音声</button><button class="small-btn reveal">日本語訳を見る</button><button class="small-btn quiz-toggle">問題を解く（3問）</button></div><p class="translation">${x.jp}</p><div class="quiz"><p lang="ko" class="quiz-q"></p><div class="options"></div><div class="feedback"></div><button class="small-btn quiz-next" style="margin-top:9px" hidden>別の問題に挑戦</button></div></div>`;el.querySelector('.sound').onclick=()=>speak(x);el.querySelector('.reveal').onclick=e=>{const p=el.querySelector('.translation');p.classList.toggle('show');e.currentTarget.textContent=p.classList.contains('show')?'日本語訳を隠す':'日本語訳を見る';if(p.classList.contains('show'))send('translation_reveal',{grammar_id:x.id})};el.querySelector('.quiz-toggle').onclick=()=>{const q=el.querySelector('.quiz');q.classList.toggle('show');if(q.classList.contains('show')&&!q.dataset.ready)makeQuiz(el,x)};el.querySelector('.quiz-next').onclick=()=>makeQuiz(el,x);return el}
+function makeQuiz(el,x){const area=el.querySelector('.quiz'),box=el.querySelector('.options'),qs=grammarQuestions(x);let qi=Math.floor(Math.random()*qs.length);if(qs.length>1&&Number(area.dataset.qi)===qi)qi=(qi+1)%qs.length;area.dataset.qi=qi;area.dataset.ready='1';const quiz=qs[qi];el._quiz=quiz;area.querySelector('.quiz-q').textContent=quiz.q;box.innerHTML='';const fb=el.querySelector('.feedback');fb.className='feedback';fb.innerHTML='';const nx=el.querySelector('.quiz-next');if(nx)nx.hidden=true;shuffle(quiz.o).forEach(v=>{const b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>answer(el,x,b,v);box.append(b)})}
 function grammarGloss(prose,v){const k1=v+'は「';let i=prose.indexOf(k1);if(i>=0){const j=prose.indexOf('」',i+k1.length);if(j>i)return prose.slice(i+k1.length,j)}const k2=v+'は';i=prose.indexOf(k2);if(i>=0){let t=prose.slice(i+k2.length);const cut=t.search(/[、。]/);if(cut>=0)t=t.slice(0,cut);return t.replace(/(を示す|です|ます)$/,'')}return ''}
-function grammarDetail(x){if(!window.TopikMockDetail)return'';const prose=GRAMMAR_EXPLANATIONS[x.id]||'';const complete=x.q.replace(/（[^）]*）|\([^)]*\)/,x.a);const d=TopikMockDetail.buildParts({field:'grammar',reason:prose+'\n完成した文：'+complete,prose:prose,ko:x.q,tip:(GRAMMAR_TIPS[x.id]||''),links:[['この文法を詳しく見る','./topik1-grammar-'+x.id],['文法一覧を見る','./topik1-grammar-list']],choices:x.o.map(v=>({ko:v,kana:'',jp:v===x.a?x.m:grammarGloss(prose,v),correct:v===x.a}))});return TopikMockDetail.detailHTML(d)}
-function answer(el,x,clicked,value){const buttons=[...el.querySelectorAll('.option')],ok=value===x.a,set=mastered();ok?set.add(x.id):set.delete(x.id);save(set);grammarSrsRecord(x.id,ok);const tocMark=document.querySelector('[data-toc="'+x.id+'"] .toc-done');if(tocMark)tocMark.innerHTML=ok?' <span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':'';TopikLearningStorage.recordAnswer(ok);buttons.forEach(b=>{b.disabled=true;if(b.textContent===x.a)b.classList.add('correct');else if(b===clicked)b.classList.add('wrong');else b.classList.add('dim')});const f=el.querySelector('.feedback');const detail=grammarDetail(x);if(detail){f.innerHTML='<p style="margin:0 0 6px;font-weight:900">'+(ok?'正解です。':'不正解です。')+'</p>'+detail}else{f.textContent=(ok?'正解です。':'不正解です。')+' '+x.e}f.classList.add('show');el.querySelector('.done').innerHTML=ok?'<span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':'';$('#mastered').textContent=set.size;send('grammar_quiz_answer',{grammar_id:x.id,grammar_group:x.g,topik_level:x.level,question_field:x.field,difficulty:x.difficulty,correct:ok})}
+function grammarDetail(x,quiz){if(!window.TopikMockDetail)return'';const qz=quiz||{q:x.q,o:x.o,a:x.a};const prose=qz.why||GRAMMAR_EXPLANATIONS[x.id]||'';const complete=qz.q.replace(/（[^）]*）|\([^)]*\)/,x.a);const d=TopikMockDetail.buildParts({field:'grammar',reason:prose+'\n完成した文：'+complete,prose:prose,ko:x.q,tip:(GRAMMAR_TIPS[x.id]||''),links:[['この文法を詳しく見る','./topik1-grammar-'+x.id],['文法一覧を見る','./topik1-grammar-list']],choices:qz.o.map(v=>({ko:v,kana:'',jp:(qz.g&&qz.g[v])||(v===qz.a?x.m:grammarGloss(prose,v)),correct:v===qz.a}))});return TopikMockDetail.detailHTML(d)}
+function answer(el,x,clicked,value){const quiz=el._quiz||grammarQuestions(x)[0],buttons=[...el.querySelectorAll('.option')],ok=value===quiz.a,set=mastered();ok?set.add(x.id):set.delete(x.id);save(set);grammarSrsRecord(x.id,ok);const tocMark=document.querySelector('[data-toc="'+x.id+'"] .toc-done');if(tocMark)tocMark.innerHTML=ok?' <span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':'';TopikLearningStorage.recordAnswer(ok);buttons.forEach(b=>{b.disabled=true;if(b.textContent===quiz.a)b.classList.add('correct');else if(b===clicked)b.classList.add('wrong');else b.classList.add('dim')});const f=el.querySelector('.feedback');const detail=grammarDetail(x,quiz);if(detail){f.innerHTML='<p style="margin:0 0 6px;font-weight:900">'+(ok?'正解です。':'不正解です。')+'</p>'+detail}else{f.textContent=(ok?'正解です。':'不正解です。')+' '+x.e}f.classList.add('show');el.querySelector('.done').innerHTML=ok?'<span aria-hidden="true">✓</span><span class="visually-hidden">正解済み</span>':'';$('#mastered').textContent=set.size;const nx=el.querySelector('.quiz-next');if(nx&&grammarQuestions(x).length>1)nx.hidden=false;send('grammar_quiz_answer',{grammar_id:x.id,grammar_group:x.g,topik_level:x.level,question_field:x.field,difficulty:x.difficulty,correct:ok,question_variant:Number(el.querySelector('.quiz').dataset.qi||0)+1})}
 function speak(x){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.ex);u.lang='ko-KR';u.rate=.82;window.speechSynthesis.speak(u);send('audio_play',{content_type:'grammar',grammar_id:x.id})}
 $('#search').addEventListener('input',render);$('#levelFilter').onchange=render;$('#difficultyFilter').onchange=render;filters();render();buildToc();$('#grammarSrsButton').onclick=startGrammarSrsReview;$('#grammarSrsQuit').onclick=stopGrammarSrsReview;renderGrammarSrs();if(scopedActive){$('#unitBanner').hidden=false;$('#unitBannerName').textContent=unitLabel?'：'+unitLabel:'';const firstItem=DATA.find(x=>scopedSet.has(x.id));if(firstItem){const firstEl=document.getElementById('grammar-'+firstItem.id);if(firstEl){firstEl.scrollIntoView({block:'start'});if(scopedSet.size===1){const q=firstEl.querySelector('.quiz');if(q&&!q.classList.contains('show')){q.classList.add('show');if(!q.dataset.ready)makeQuiz(firstEl,firstItem)}}}}}
 </script><script src="./learning-storage.js" data-topik-storage="1"></script><script src="./learning-bootstrap.js"></script><script src="./site-footer.js?v=77"></script><style>.p1-nav{position:fixed;z-index:40;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;border-top:1px solid #E2DCCF;box-shadow:0 -4px 20px #0B223912;padding:6px 14px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}.p1-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;color:#5D7183;text-decoration:none;font-size:11px;font-weight:900;border-radius:6px}.p1-nav a span{font-size:20px;line-height:1.15}.p1-nav a.active{background:#EEF2F6;color:#17456E}.page{padding-bottom:96px}</style><nav class="p1-nav" aria-label="メインメニュー"><a href="./"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.8"/></svg></span>ホーム</a><a class="active" href="./#home-topik"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span>学習</a><a href="./#home-continue"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></svg></span>学習記録</a></nav><style>/* pro wave3: experience finish (added 2026-11-23). Additive overrides only:
