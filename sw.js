@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v130';
+const CACHE_NAME = 'topik-study-v131';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=38', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=2',
@@ -13,7 +13,7 @@ const CORE_FILES = [
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=2',
   '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=2',
-  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/home-design.css?v=5', '/design-system.css?v=3'
+  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/home-design.css?v=6', '/design-system.css?v=3'
 ];
 
 self.addEventListener('install', event => {
