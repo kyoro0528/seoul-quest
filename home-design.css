@@ -550,3 +550,8 @@ body.home-design .bottom-nav{box-shadow:none}
     box-shadow:none;transform:none;
   }
 }
+
+/* ---------- v131: streak card details ---------- */
+body.home-design .streak-number{color:var(--hd-navy-900)}
+body.home-design .streak-card .streak-best{color:var(--hd-text-2)}
+body.home-design .streak-card .streak-msg{color:var(--hd-muted)}
