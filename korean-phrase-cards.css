@@ -15,3 +15,16 @@ button,input{font:inherit}button{cursor:pointer;min-height:48px}button:focus-vis
 .reply-option{border-color:transparent;background:#F5F1E6;border-radius:0}
 #destinationPreview,#replyQuestion{border-radius:0}
 #selectedReply:not(:empty){border-radius:0}
+
+/* ---------- v134: hero unified with the navy page-band used on
+   dictation/mistakes (was the light map pattern from
+   seoul-subway-guide.css). Same gradient, gold rule, eyebrow and
+   decorative Korean word; colours are the existing tokens. ---------- */
+.travel-hero{position:relative;overflow:hidden;padding:34px 24px 30px;color:#fff;background:linear-gradient(90deg,#C2A054,#10314F) bottom/100% 4px no-repeat,linear-gradient(130deg,#17456E,#0B2239);border-bottom:none}
+.travel-hero::after{content:"회화";position:absolute;right:10px;bottom:-14px;font-size:72px;font-weight:900;line-height:1;color:rgba(255,207,135,.15);pointer-events:none;white-space:nowrap}
+.travel-hero>*{position:relative;z-index:1}
+.travel-hero .eyebrow{display:inline-block;color:#EFD493;font-size:12px;font-weight:900;letter-spacing:.26em}
+.travel-hero h1{color:#fff;font-weight:900;margin:13px 0 10px}
+.travel-hero p{color:#DCE5EE;margin:0 0 6px;font-size:15px;line-height:1.8}
+.travel-hero small{color:#B9C9DA}
+@media(max-width:520px){.travel-hero{padding:26px 18px 24px}}
