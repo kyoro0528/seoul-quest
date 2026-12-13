@@ -224,9 +224,31 @@
     el.classList.remove('hidden');
     if (typeof analyticsEvent === 'function') { try { analyticsEvent('mock_detail_view', { question_count: qs.length }); } catch (_) {} }
   }
+  function renderWrongs(qs, answers) {
+    const el = document.getElementById('mockWrongReview');
+    if (!el) return;
+    const wrongs = (qs || []).map((q, n) => ({ q, n, a: answers && answers[n] })).filter(x => !x.a || !x.a.correct);
+    if (!wrongs.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    const items = wrongs.map(({ q, n, a }) => {
+      const d = build(q);
+      const correct = (q.choices || []).find(c => c[3]);
+      const head = q.listen
+        ? '<div class="md-script">スクリプト：' + esc(q.ko) + '</div>'
+        : '<div class="md-ko">' + esc(q.ko) + '</div>';
+      return '<article class="md-item"><div class="md-head"><span class="md-no">第' + (n + 1) + '問</span><span class="md-field">' + esc(FIELD_LABELS[fieldOf(q)] || '') + '</span><span class="md-mark md-ng">' + (!a ? '未回答' : '不正解') + '</span></div>'
+        + head
+        + (q.kana && !q.listen ? '<div class="md-kana">' + esc(q.kana) + '</div>' : '')
+        + '<div class="md-jp">' + esc(q.jp) + '</div>'
+        + (a && a.chosen ? '<div class="md-answer">あなたの回答：<b>' + esc(a.chosen) + '</b></div>' : '')
+        + (correct ? '<div class="md-answer">正解：<b>' + esc(correct[0]) + '</b>（' + esc(correct[2]) + '）</div>' : '')
+        + detailHTML(d) + '</article>';
+    }).join('');
+    el.innerHTML = '<h3 class="md-title">間違えた問題の見直し（' + wrongs.length + '問）</h3><p class="md-lead">間違えた問題と未回答の問題だけを集めました。自分の回答と正解を見比べてから、解説で確認しましょう。</p>' + items;
+    el.classList.remove('hidden');
+  }
   if (typeof document !== 'undefined' && document.head) {
     const style = document.createElement('style');
-    style.textContent = '#mockDetailReview{text-align:left;margin-top:18px}'
+    style.textContent = '#mockDetailReview{text-align:left;margin-top:18px}#mockWrongReview{text-align:left;margin-top:18px}'
       + '.practice-detail{text-align:left;margin-top:12px}.practice-detail .md-item{margin:0}'
       + '.exam-review .md-item{margin:8px 0}'
       + '.md-title{font-size:19px;margin:0 0 4px;color:#0B2239}'
@@ -253,6 +275,6 @@
       + '.md-links a{font-size:13px;font-weight:700;color:#17456E}';
     document.head.appendChild(style);
   }
-  const api = { build, render, splitNote, tipFor, linksFor, buildParts, parsePractice, detailHTML, renderInto, reasonFor, extractClause, elementDiff };
+  const api = { build, render, renderWrongs, splitNote, tipFor, linksFor, buildParts, parsePractice, detailHTML, renderInto, reasonFor, extractClause, elementDiff };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.TopikMockDetail = api;
 })(typeof window === 'undefined' ? globalThis : window);
