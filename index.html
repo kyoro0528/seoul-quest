@@ -319,11 +319,12 @@ html{scroll-behavior:smooth}
    horizontal overflow, so no horizontal scrollbar can appear. */
 html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
-.ko-marquee,#home .plan-area,.stats-band,.bento{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+#home .dashboard,.ko-marquee,#home .plan-area,.stats-band,.bento{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+#home .dashboard{padding-left:calc(50vw - 50% + 22px);padding-right:calc(50vw - 50% + 22px)}
 #home .plan-area{padding-left:calc(50vw - 50% + 18px);padding-right:calc(50vw - 50% + 18px)}
 .stats-band,.bento{padding-left:calc(50vw - 50% + 16px);padding-right:calc(50vw - 50% + 16px)}
 @media(max-width:420px){#home .plan-area{padding-left:calc(50vw - 50% + 14px);padding-right:calc(50vw - 50% + 14px)}}
-@media(min-width:1024px){.stats-band,.bento{padding-left:calc(50vw - 50% + 48px);padding-right:calc(50vw - 50% + 48px)}}
+@media(min-width:1024px){#home .dashboard{padding-left:calc(50vw - 50% + 48px);padding-right:calc(50vw - 50% + 48px)}.stats-band,.bento{padding-left:calc(50vw - 50% + 48px);padding-right:calc(50vw - 50% + 48px)}}
 /* 2. One grade for the four purpose-row photos: a uniform navy wash
    (inset shadow), one matched navy gradient, and one filter recipe
    (saturate/contrast/brightness), so the four stock photos read as a
