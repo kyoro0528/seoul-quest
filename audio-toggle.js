@@ -43,7 +43,7 @@
   var style = document.createElement('style');
   style.textContent =
     '.topik-audio-toggle{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;' +
-    'display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;' +
+    'display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:44px;padding:11px 16px;border-radius:999px;' +
     'border:1px solid #17456E;background:#17456E;color:#fff;font-size:13px;font-weight:700;' +
     'box-shadow:0 4px 14px rgba(11,34,57,.25);cursor:pointer;font-family:inherit}' +
     '.topik-audio-toggle.is-off{background:#fff;color:#5D7183;border-color:#B9C6D2;box-shadow:0 4px 14px rgba(11,34,57,.12)}' +
