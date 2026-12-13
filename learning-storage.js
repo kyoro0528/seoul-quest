@@ -10,7 +10,7 @@
     'sqWrong', 'studySeconds', 'studyByDay', 'studyCount', 'streak', 'last',
     'topikVocabState', 'topikVocabStateBackup', 'topikGrammarMastered',
     'topikListeningWrong', 'topikReadingWrong', 'topikPracticeWrong',
-    'topikPracticeStats', 'topikDailyHistory', 'topikActivityStats', 'topikExamResults', 'topikSrsV1', 'topikGrammarSrsV1', 'topikListeningState', 'topikReadingState', 'topikSyncMeta'
+    'topikPracticeStats', 'topikDailyHistory', 'topikActivityStats', 'topikExamResults', 'topikMockDetails', 'topikSrsV1', 'topikGrammarSrsV1', 'topikListeningState', 'topikReadingState', 'topikSyncMeta'
   ]);
 
   function isLearningKey(key) {
@@ -452,6 +452,19 @@
     merged.records = records;
     return JSON.stringify(merged);
   }
+  function mergeMockDetails(localValue, serverValue) {
+    var local = parseJson(localValue, null), server = parseJson(serverValue, null);
+    if (!local || !server || !local.exams || !server.exams || typeof local.exams !== 'object' || typeof server.exams !== 'object' || Array.isArray(local.exams) || Array.isArray(server.exams)) return null;
+    var exams = {};
+    Object.keys(server.exams).forEach(function (id) { exams[id] = server.exams[id]; });
+    Object.keys(local.exams).forEach(function (id) {
+      var a = local.exams[id], b = exams[id];
+      if (!b || ((a && a.items && a.items.length) || 0) >= ((b && b.items && b.items.length) || 0)) exams[id] = a;
+    });
+    var ids = Object.keys(exams).sort(function (x, y) { return (Number(exams[y] && exams[y].createdAt) || 0) - (Number(exams[x] && exams[x].createdAt) || 0); });
+    ids.slice(30).forEach(function (id) { delete exams[id]; });
+    return JSON.stringify({ version: 1, exams: exams });
+  }
   function mergeArrayUnion(localValue, serverValue) {
     var local = parseJson(localValue, null), server = parseJson(serverValue, null);
     if (!Array.isArray(local) || !Array.isArray(server)) return null;
@@ -500,6 +513,7 @@
     if (key === 'topikSrsV1' || key === 'topikGrammarSrsV1') return mergeSrs(localValue, serverValue);
     if (key === 'topikListeningState' || key === 'topikReadingState') return mergeState(localValue, serverValue);
     if (key === 'topikExamResults') return mergeExamResults(localValue, serverValue);
+    if (key === 'topikMockDetails') return mergeMockDetails(localValue, serverValue);
     if (key === 'topikGrammarMastered' || key === 'sqWrong' || key === 'topikListeningWrong' ||
         key === 'topikReadingWrong' || key === 'topikPracticeWrong') return mergeArrayUnion(localValue, serverValue);
     if (key === 'studyByDay') return mergeDailyMax(localValue, serverValue);

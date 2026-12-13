@@ -35,6 +35,38 @@
     const missed=answers.map((a,n)=>a.correct?null:n+1).filter(Boolean).join(',');
     return {id,createdAt,date,name:`オリジナル模試 ${course.name}`,listening:score(stats.listening.correct,stats.listening.total),reading:score(stats.reading.correct,stats.reading.total),examConditions:(courseId==='full'&&!timedOut)||courseId==='honban',missed,note:`自動保存・聞き取り ${stats.listening.correct}/${stats.listening.total}問、読解 ${stats.reading.correct}/${stats.reading.total}問${timedOut?'（時間切れ）':''}`,fields,source:'original-mock',courseId};
   }
+  const typeLabels={'listening-word':'聞き取り・単語','listening-sentence':'聞き取り・文の内容','vocab-meaning':'語彙・単語の意味','vocab-context':'語彙・文中の単語',grammar:'文法・助詞と語尾',reading:'読解・案内と短文',number:'数字・その他'};
+  const typeOrder=['listening-word','listening-sentence','vocab-meaning','vocab-context','grammar','reading','number'];
+  // Types are derived only from data the pool already carries: the source
+  // field (mockField) and the generation pattern visible in the question id
+  // (rl/rv are the generated word drills in roadmap-questions.js, t5x/t1x are
+  // the hand-written sentence/blank items in index.html). No finer split is
+  // invented where the pool has no type information.
+  function typeOf(q){
+    const field=q&&(q.mockField||(q.mockSection==='listening'?'listening':'other'));
+    const id=String((q&&q.id)||'');
+    if(field==='listening')return id.indexOf('rl')===0?'listening-word':'listening-sentence';
+    if(field==='vocabulary')return id.indexOf('rv')===0?'vocab-meaning':'vocab-context';
+    if(field==='grammar')return 'grammar';
+    if(field==='reading')return 'reading';
+    return 'number';
+  }
+  function createDetail({record,questions,answers}){
+    const items=(questions||[]).map((q,n)=>{
+      const a=(answers&&answers[n])||{};
+      const correctChoice=(q.choices||[]).find(c=>Array.isArray(c)&&c[3]);
+      return {qid:q.id||null,section:q.mockSection||a.section||null,field:q.mockField||a.field||null,type:typeOf(q),correct:!!a.correct,chosen:a.chosen!=null?a.chosen:null,answer:correctChoice?correctChoice[0]:null};
+    });
+    return {id:record.id,createdAt:record.createdAt,date:record.date,courseId:record.courseId,name:record.name,total:record.listening+record.reading,items};
+  }
+  function analyseDetail(detail){
+    const groups={};
+    ((detail&&detail.items)||[]).forEach(it=>{if(!it||!typeLabels[it.type])return;const g=groups[it.type]||(groups[it.type]={key:it.type,label:typeLabels[it.type],total:0,correct:0});g.total++;if(it.correct)g.correct++});
+    const types=typeOrder.filter(k=>groups[k]).map(k=>{const g=groups[k];return{key:g.key,label:g.label,total:g.total,correct:g.correct,rate:g.total?Math.round(g.correct/g.total*100):0}});
+    const candidates=types.filter(t=>t.total>=2);
+    const weakest=candidates.length?candidates.reduce((a,b)=>b.rate<a.rate?b:a):null;
+    return {types,weakest};
+  }
   const levelStandards={total:200,level1:80,level2:140};
   function judgeLevel(total){
     if(total>=levelStandards.level2)return{level:2,label:'2級',next:null};
@@ -53,6 +85,6 @@
     if(!current||!previous)return null;
     return{total:(current.listening+current.reading)-(previous.listening+previous.reading),listening:current.listening-previous.listening,reading:current.reading-previous.reading};
   }
-  const api={courses,buildExam,score,createRecord,levelStandards,judgeLevel,previousAttempt,compareAttempts};
+  const api={courses,buildExam,score,createRecord,typeLabels,typeOf,createDetail,analyseDetail,levelStandards,judgeLevel,previousAttempt,compareAttempts};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.TopikMockExam=api;
 })(typeof window==='undefined'?globalThis:window);
