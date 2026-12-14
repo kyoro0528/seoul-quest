@@ -1,5 +1,5 @@
 /* ============================================================
-   TOPIK STUDY — modern web platform enhancements (cache v145)
+   TOPIK STUDY — modern web platform enhancements (cache v146)
    Progressive enhancement only. Every feature is feature-detected
    and wrapped so unsupported browsers keep the previous behavior:
      1. View Transitions helper for in-page screen switches
@@ -176,7 +176,84 @@ window.TopikModernTech = (() => {
     attempt();
   }
 
+
+  /* ---------- 5. Dark mode toggle ---------- */
+  // Stored choice: localStorage "topikTheme" = auto | light | dark
+  // (device-local, not synced; same treatment as topikAudioOn).
+  // The initial theme is applied before first paint by an inline
+  // script in every page's <head>; this module owns the toggle UI
+  // and live OS-preference changes while in auto mode.
+  const THEME_KEY = 'topikTheme';
+  const themeMedia = (() => {
+    try { return matchMedia('(prefers-color-scheme: dark)'); }
+    catch (_) { return null; }
+  })();
+  function themeSetting() {
+    try {
+      const v = localStorage.getItem(THEME_KEY);
+      return (v === 'light' || v === 'dark') ? v : 'auto';
+    } catch (_) { return 'auto'; }
+  }
+  function applyTheme() {
+    const setting = themeSetting();
+    const dark = setting === 'dark' ||
+      (setting === 'auto' && themeMedia && themeMedia.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    return setting;
+  }
+  let themeButton = null;
+  function renderThemeButton() {
+    if (!themeButton) return;
+    const setting = themeSetting();
+    const label = setting === 'dark' ? '🌙 ダーク'
+      : setting === 'light' ? '☀️ ライト' : '🌗 自動';
+    themeButton.textContent = label;
+    themeButton.setAttribute('aria-label',
+      '表示テーマ: ' + label.replace(/^\S+\s/, '') + '（タップで切り替え）');
+  }
+  function installThemeToggle() {
+    try {
+      applyTheme();
+      const style = document.createElement('style');
+      style.textContent =
+        '.topik-theme-toggle{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;' +
+        'display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:44px;padding:11px 16px;border-radius:999px;' +
+        'border:1px solid #17456E;background:#17456E;color:#fff;font-size:13px;font-weight:700;' +
+        'box-shadow:0 4px 14px rgba(11,34,57,.25);cursor:pointer;font-family:inherit}' +
+        'html[data-theme="dark"] .topik-theme-toggle{background:#132A3F;border-color:#C2A054;color:#EFD493}' +
+        '@media (max-width:480px){.topik-theme-toggle{bottom:calc(84px + env(safe-area-inset-bottom))}}';
+      document.head.append(style);
+      themeButton = document.createElement('button');
+      themeButton.type = 'button';
+      themeButton.className = 'topik-theme-toggle';
+      themeButton.addEventListener('click', () => {
+        const next = themeSetting() === 'auto' ? 'dark'
+          : themeSetting() === 'dark' ? 'light' : 'auto';
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        applyTheme();
+        renderThemeButton();
+      });
+      const mount = () => {
+        if (document.body && !themeButton.isConnected) {
+          document.body.append(themeButton);
+          renderThemeButton();
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mount, { once: true });
+      } else {
+        mount();
+      }
+      if (themeMedia && typeof themeMedia.addEventListener === 'function') {
+        themeMedia.addEventListener('change', () => {
+          if (themeSetting() === 'auto') applyTheme();
+        });
+      }
+    } catch (_) { /* theme toggle is an enhancement */ }
+  }
+
   /* ---------- install ---------- */
+  installThemeToggle();
   installSpeculationRules();
   if ('setAppBadge' in navigator) {
     if (document.readyState === 'loading') {
