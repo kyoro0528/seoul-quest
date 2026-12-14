@@ -17,3 +17,12 @@ html{scroll-behavior:smooth}
 .summary{border-radius:0}
 .timeline li{border-radius:0}
 input,select,textarea{border:none;background:#EFEAE0;border-radius:0}
+
+/* ---------- v142 accessibility: visible keyboard focus on
+   legal/info pages (inputs are borderless tinted fields, so the
+   focus position was hard to see) + 44px tap target for the
+   back link. Footer links sit on navy, so their outline is
+   light gold instead of blue. ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #1E5B9E;outline-offset:2px}
+body .site-legal-footer a:focus-visible{outline-color:#EFD493}
+.back{display:inline-flex;align-items:center;min-height:44px}
