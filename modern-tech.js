@@ -1,0 +1,199 @@
+/* ============================================================
+   TOPIK STUDY — modern web platform enhancements (cache v145)
+   Progressive enhancement only. Every feature is feature-detected
+   and wrapped so unsupported browsers keep the previous behavior:
+     1. View Transitions helper for in-page screen switches
+        (cross-page opt-in lives in design-system.css).
+     2. Speculation Rules: prefetch major learning pages on hover
+        (eagerness: moderate). Prefetch only — pages are never
+        executed in the background, so no analytics or learning
+        records are touched before the user actually navigates.
+     3. Wake Lock: keep the screen on during mock exams.
+     4. Badging: show the current study streak on the app icon.
+   Loaded on every page via site-footer.js injection, plus an
+   explicit <script> tag on the pages without the shared footer.
+   ============================================================ */
+window.TopikModernTech = (() => {
+  'use strict';
+
+  const reducedMotion = () => {
+    try { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch (_) { return false; }
+  };
+
+  /* ---------- 1. View Transitions (same-document) ---------- */
+  let vtBusy = false;
+  let vtPending = null;
+  // Runs `update` inside a view transition when supported.
+  // Returns true when the transition machinery took over (the update
+  // may run asynchronously); false when the caller should run the
+  // update itself right away (unsupported / reduced motion / error).
+  function transition(update) {
+    if (typeof document.startViewTransition !== 'function' || reducedMotion()) return false;
+    if (document.visibilityState === 'hidden') return false;
+    if (vtBusy) { vtPending = update; return true; }
+    vtBusy = true;
+    try {
+      const vt = document.startViewTransition(update);
+      const done = () => {
+        vtBusy = false;
+        const next = vtPending;
+        vtPending = null;
+        if (next) transition(next);
+      };
+      if (vt && vt.finished && typeof vt.finished.then === 'function') {
+        vt.finished.then(done, done);
+      } else {
+        done();
+      }
+      return true;
+    } catch (_) {
+      vtBusy = false;
+      return false;
+    }
+  }
+
+  /* ---------- 2. Speculation Rules (prefetch) ---------- */
+  function installSpeculationRules() {
+    try {
+      if (!window.HTMLScriptElement ||
+          typeof HTMLScriptElement.supports !== 'function' ||
+          !HTMLScriptElement.supports('speculationrules')) return;
+      if (document.querySelector('script[type="speculationrules"]')) return;
+      const conn = navigator.connection;
+      if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+      const rules = {
+        prefetch: [{
+          source: 'document',
+          where: {
+            and: [
+              { href_matches: [
+                '/', '/topik1-vocabulary', '/topik1-grammar',
+                '/topik1-listening', '/topik1-reading', '/topik1-practice',
+                '/topik1-mock-exam', '/korean-phrase-cards', '/mistakes',
+                '/study-plan', '/dictation', '/shadowing', '/speaking-practice'
+              ] },
+              { not: { selector_matches: '[data-no-prefetch]' } }
+            ]
+          },
+          eagerness: 'moderate'
+        }]
+      };
+      const script = document.createElement('script');
+      script.type = 'speculationrules';
+      script.textContent = JSON.stringify(rules);
+      document.head.append(script);
+    } catch (_) { /* prefetch is an optimization only */ }
+  }
+
+  /* ---------- 3. Wake Lock (mock exams) ---------- */
+  let wakeSentinel = null;
+  let wakeWanted = false;
+  async function acquireWakeLock() {
+    if (!wakeWanted || wakeSentinel || !('wakeLock' in navigator)) return;
+    if (document.visibilityState !== 'visible') return;
+    try {
+      wakeSentinel = await navigator.wakeLock.request('screen');
+      wakeSentinel.addEventListener('release', () => { wakeSentinel = null; });
+    } catch (_) {
+      wakeSentinel = null; // e.g. low battery: keep going without it
+    }
+  }
+  function wakeLockStart() {
+    wakeWanted = true;
+    acquireWakeLock();
+  }
+  function wakeLockStop() {
+    wakeWanted = false;
+    const sentinel = wakeSentinel;
+    wakeSentinel = null;
+    if (sentinel) {
+      try {
+        const p = sentinel.release();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (_) { /* already released */ }
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    // The browser releases the lock when the tab is hidden;
+    // re-acquire when the user comes back mid-exam.
+    if (document.visibilityState === 'visible') acquireWakeLock();
+  });
+  addEventListener('pagehide', wakeLockStop);
+
+  /* ---------- 4. Badging (study streak on the app icon) ---------- */
+  // Same current-streak rule as the dashboard streak card:
+  // consecutive studied days (summary().days seconds > 0) ending
+  // today, or ending yesterday if today is not studied yet.
+  function currentStreak(days) {
+    const studied = key => (Number(days && days[key]) || 0) > 0;
+    const keyOf = d => d.toLocaleDateString('sv-SE');
+    const runEnding = end => {
+      let n = 0;
+      const cursor = new Date(end);
+      while (studied(keyOf(cursor))) {
+        n++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return n;
+    };
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    if (studied(keyOf(today))) return runEnding(today);
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    return runEnding(yesterday);
+  }
+
+  let badgeTimer = null;
+  async function updateBadge() {
+    try {
+      if (!('setAppBadge' in navigator)) return;
+      const storage = window.TopikLearningStorage;
+      if (!storage || typeof storage.summary !== 'function') return;
+      if (storage.ready && typeof storage.ready.then === 'function') {
+        await storage.ready;
+      }
+      const streak = currentStreak(storage.summary().days || {});
+      if (streak > 0) {
+        await navigator.setAppBadge(streak);
+      } else if ('clearAppBadge' in navigator) {
+        await navigator.clearAppBadge();
+      }
+    } catch (_) { /* badge is decorative */ }
+  }
+  function scheduleBadgeUpdate() {
+    // learning-storage.js may still be loading (site-footer injects
+    // it asynchronously on pages that do not include it directly).
+    let tries = 0;
+    const attempt = () => {
+      if (window.TopikLearningStorage || tries++ >= 20) {
+        updateBadge();
+        return;
+      }
+      badgeTimer = setTimeout(attempt, 500);
+    };
+    attempt();
+  }
+
+  /* ---------- install ---------- */
+  installSpeculationRules();
+  if ('setAppBadge' in navigator) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleBadgeUpdate, { once: true });
+    } else {
+      scheduleBadgeUpdate();
+    }
+    addEventListener('learning-ready', updateBadge);
+    addEventListener('storage', updateBadge);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') updateBadge();
+    });
+    // Pick up records written by studying on this same page.
+    setInterval(() => {
+      if (document.visibilityState === 'visible') updateBadge();
+    }, 60000);
+  }
+
+  return { transition, wakeLockStart, wakeLockStop, updateBadge };
+})();
