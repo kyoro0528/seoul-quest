@@ -82,3 +82,16 @@ body .site-legal-footer .foot-skyline{filter:brightness(0) invert(1);opacity:.28
     mask:url(/seoul-skyline.svg) center bottom/auto 52px repeat-x;
   }
 }
+
+/* ---------- v145: cross-page view transitions ----------
+   Opt-in for same-origin page navigations. Browsers without
+   support simply navigate as before. Short, quiet cross-fade
+   to match the editorial design; disabled for reduced motion. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:.24s;
+  animation-timing-function:ease;
+}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
