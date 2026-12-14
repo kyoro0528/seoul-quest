@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v143';
+const CACHE_NAME = 'topik-study-v144';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=39', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=2',
@@ -9,7 +9,7 @@ const CORE_FILES = [
   '/vocab.js', '/vocab-extra.js', '/vocab-level2.js',
   '/study-explanations.js', '/roadmap-questions.js', '/mock-exam.js?v=43', '/mock-detail.js?v=7', '/result-viz.css?v=6', '/result-viz.js?v=2', '/exam-pdf.js', '/site-footer.js?v=77', '/back-to-top.js?v=1', '/audio-toggle.js?v=2', '/learning-storage.js', '/learning-bootstrap.js', '/topik1-vocabulary',
   '/topik1-solving-tips', '/topik1-practice', '/topik1-grammar', '/topik1-reading',
-  '/topik1-listening', '/topik-guide', '/topik1-exam-results', '/exam-results.js?v=2', '/study-guides.css?v=5', '/next-learning.css?v=2', '/topik-schedule-2027', '/speaking-practice', '/speaking-phrases.js?v=1', '/speaking-practice.js?v=2', '/speaking-practice.css?v=3',
+  '/topik1-listening', '/topik-guide', '/topik1-exam-results', '/exam-results.js?v=2', '/study-guides.css?v=6', '/next-learning.css?v=2', '/topik-schedule-2027', '/speaking-practice', '/speaking-phrases.js?v=1', '/speaking-practice.js?v=2', '/speaking-practice.css?v=3',
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=2',
   '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=2',

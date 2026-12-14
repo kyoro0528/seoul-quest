@@ -81,3 +81,11 @@ section{background:transparent;border:0;border-top:1px solid var(--line);border-
 .related a{box-shadow:none}
 .tag{border-color:transparent}
 @media(hover:hover){.related a:hover{box-shadow:none}}
+
+/* tap targets (added 2026-12-15): guide-page back link, brand link and
+   toc rows to the 44px tap-target guideline, matching the legal pages
+   (PR #130). Additive overrides only. */
+.back{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px}
+.brand{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px}
+.toc li{padding:10px 0}
+@media(max-width:560px){.back{font-size:12px}}
