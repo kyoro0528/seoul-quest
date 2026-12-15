@@ -700,3 +700,63 @@ html[data-theme="dark"] .prep-filter p{color:#8FBEEC}
 html[data-theme="dark"] .ride-steps .travel-details{background:#132A3F}
 html[data-theme="dark"] .prep-card>a{background:#303D49}
 html[data-theme="dark"] .prep-filter button{background:#303D49}
+
+/* ---------- v148: corporate polish ----------
+   Refinement layer toward a composed corporate-site finish, without
+   returning to boxed cards (the borderless editorial direction of
+   2026-12-01 stays). Audit findings this layer addresses:
+   - font-weight 900 was used for brand / hero headings / CTAs,
+     reading heavier than corporate sites (700-800);
+   - buttons and CTAs had border-radius:0 from the borderless
+     rollout, reading unfinished rather than sharp;
+   - heading letter-spacing varied (.01-.02em) with no palt kerning
+     or balanced wrapping;
+   - focus outlines differed per page family (3px blue on guides,
+     gold on legal pages, none specified elsewhere);
+   - link underlines touched the text; tables used proportional
+     numerals outside the homepage.
+   Colors go through --ds-* tokens only, so the v146 dark layer
+   above keeps working; no new hard-coded colors. */
+h1,h2,h3{font-feature-settings:"palt";letter-spacing:.02em;text-wrap:balance}
+h1{line-height:1.35}
+h2{line-height:1.45}
+h3{line-height:1.5}
+p,li{text-wrap:pretty}
+table,time{font-variant-numeric:tabular-nums}
+th{letter-spacing:.04em}
+a{text-underline-offset:.18em;text-decoration-thickness:1px}
+body .eyebrow{letter-spacing:.18em}
+/* weight refinement: 900 -> 700/800 on brand, hero, CTA */
+body .brand{font-weight:700}
+body .brand small{letter-spacing:.18em}
+body .hero h1{font-weight:800}
+body .cta{font-weight:700}
+/* buttons regain a small radius; sections stay borderless */
+body .cta,body .back,body .primary,body .trial-cta{border-radius:10px}
+body input[type="text"],body input[type="search"],body select,body textarea{border-radius:10px}
+body .content img,body main img{border-radius:12px}
+/* guide / legal page rhythm: more air above the hero and sections */
+body .page>.hero{padding-top:48px;padding-bottom:36px}
+body .page>.content{padding-top:32px}
+body .page>.content>section{padding-top:32px;padding-bottom:32px}
+/* unified focus ring (navy-blue token; lightens in dark mode) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--ds-blue);outline-offset:3px;
+}
+/* footer alignment and link behaviour */
+body .site-legal-footer{line-height:1.8}
+body .site-legal-footer .foot-group h3{letter-spacing:.18em}
+body .site-legal-footer a{text-decoration:none}
+@media(hover:hover){
+  a{transition:color .15s ease}
+  body .site-legal-footer a:hover{text-decoration:underline;text-decoration-color:var(--ds-gold);text-underline-offset:.25em}
+  body .cta.primary:hover,body .primary:hover{filter:brightness(1.07)}
+}
+/* bottom navigation: gold indicator on the current item */
+body .bottom-nav .nav-btn.active{box-shadow:inset 0 -2px 0 var(--ds-gold)}
+/* quiet scrollbar and dark-aware selection */
+html{scrollbar-width:thin;scrollbar-color:var(--ds-line) transparent}
+html[data-theme="dark"] ::selection{background:var(--ds-gold-dk);color:var(--ds-navy-950)}
+@media (prefers-reduced-motion:reduce){
+  a{transition:none}
+}
