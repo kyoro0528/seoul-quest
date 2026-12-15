@@ -760,3 +760,50 @@ html[data-theme="dark"] ::selection{background:var(--ds-gold-dk);color:var(--ds-
 @media (prefers-reduced-motion:reduce){
   a{transition:none}
 }
+
+/* ---------- v149: study-page unification ----------
+   Second design pass, following the v148 corporate polish. Audit of
+   the study pages (vocabulary / grammar / listening / reading /
+   comprehensive practice / mock screens in index.html) found the
+   same elements sized differently per page family:
+   - hero h1: clamp(27px,6vw,38px) on most pages, but
+     clamp(25px,7vw,36px) on comprehensive practice;
+   - question text: reading 21px/1.7, practice 22px/1.65 (20px on
+     small screens), grammar inherited size at line-height 1.6,
+     index prompt 15px/1.6;
+   - choices: 15px on grammar/listening/reading/index, 16px on
+     vocabulary/practice; vertical padding 10-16px; min-height
+     52-58px or none;
+   - feedback: padding 13-17px, grammar 13.5px with no surface,
+     others 15px/1.8 (the v137 readability values);
+   - counters 11-12px, progress bars 7-8px;
+   - next/primary buttons: padding 13-15px, weight 900-1000,
+     min-height only on vocabulary (54px);
+   - result score 50px on index, 54px elsewhere.
+   Standards below take the majority / v137 readability values and
+   never shrink text. Horizontal choice padding is left alone:
+   ruled-row pages (listening/reading/vocabulary) intentionally
+   align choice text with the question edge at 6px, boxed pages
+   keep their inset. No colors are set here, so the v146 dark
+   layer keeps working unchanged. */
+body .hero h1{font-size:clamp(27px,6vw,38px)}
+body .card>.question{font-size:21px;line-height:1.7}
+body .quiz>p,body .prompt{font-size:16px;line-height:1.7}
+body .option,body .choice,body .answer,body .trial-choice{
+  font-size:16px;line-height:1.55;min-height:56px;
+  padding-top:14px;padding-bottom:14px;
+}
+body .feedback{font-size:15px;line-height:1.8;margin-top:16px;padding:16px}
+body .feedback.show{padding:16px}
+body .feedback h2{font-size:18px;margin:0 0 8px}
+body .counter,body .progress-label,body .question-count{
+  font-size:12px;font-variant-numeric:tabular-nums;
+}
+body .progress{height:8px}
+body .primary,body .next{
+  min-height:54px;padding-top:14px;padding-bottom:14px;
+  font-size:16px;font-weight:700;
+}
+body .next{margin-top:12px}
+body .score{font-size:54px}
+body .score small{font-size:17px}
