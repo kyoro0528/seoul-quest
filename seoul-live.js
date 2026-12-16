@@ -60,7 +60,10 @@
     '<div class="sl-meta"><span class="sl-date" lang="ko"></span>' +
     '<span class="sl-weather" hidden></span></div>' +
     "</div>" +
-    '<p class="sl-note" lang="ko"></p>';
+    '<button type="button" class="sl-note sl-speak" aria-label="韓国語の文を読み上げる">' +
+    '<svg class="sl-speak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>' +
+    '<span class="sl-note-text" lang="ko"></span>' +
+    '<span class="sl-speak-hint">タップで聞く</span></button>';
 
   var ampmEl = root.querySelector(".sl-ampm");
   var timeEl = root.querySelector(".sl-time");
@@ -68,6 +71,8 @@
   var dateEl = root.querySelector(".sl-date");
   var weatherEl = root.querySelector(".sl-weather");
   var noteEl = root.querySelector(".sl-note");
+  var noteTextEl = root.querySelector(".sl-note-text");
+  var hintEl = root.querySelector(".sl-speak-hint");
 
   var fmt = null;
   try {
@@ -117,7 +122,7 @@
       dateEl.textContent = p.month + "월 " + p.day + "일 " + WEEKDAYS[p.weekday];
       var mw = minuteWord(p.minute);
       var timeSentence = "지금 서울은 " + p.ampm + " " + HOUR_WORDS[p.hour % 12] + " 시" + (mw ? " " + mw : "") + "예요.";
-      noteEl.textContent = weatherSentence || timeSentence;
+      noteTextEl.textContent = weatherSentence || timeSentence;
       noteEl.dataset.timeSentence = timeSentence;
     }
   }
@@ -137,7 +142,7 @@
         '<span class="sl-wkana">' + info.kana + "・" + info.ja + "</span>";
       weatherEl.hidden = false;
       weatherSentence = "지금 서울은 " + info.ko + ".";
-      noteEl.textContent = weatherSentence;
+      noteTextEl.textContent = weatherSentence;
     } catch (e) { /* 天気表示の失敗は無視して時刻だけ続ける */ }
   }
 
@@ -150,6 +155,36 @@
       return res.json();
     }).then(renderWeather).catch(function () { /* オフライン等は時刻のみ表示 */ });
   }
+
+  /* 学習文をタップで読み上げる（聞き取り練習）。
+     音声オフ（audio-toggle.js）の間は鳴らさず、その旨をヒントに出す。 */
+  var hintTimer = null;
+  function flashHint(message) {
+    hintEl.textContent = message;
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { hintEl.textContent = "タップで聞く"; }, 1800);
+  }
+  function speakNote() {
+    var text = noteTextEl.textContent.trim();
+    if (!text) return;
+    if (!("speechSynthesis" in window)) { flashHint("この端末は読み上げ非対応"); return; }
+    if (window.TopikAudio && !window.TopikAudio.isOn()) { flashHint("音声オフ中です"); return; }
+    try {
+      window.speechSynthesis.cancel();
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = 0.9;
+      var voices = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ko") === 0) {
+          utterance.voice = voices[i];
+          break;
+        }
+      }
+      window.speechSynthesis.speak(utterance);
+    } catch (e) { flashHint("読み上げできませんでした"); }
+  }
+  noteEl.addEventListener("click", speakNote);
 
   renderClock();
   root.hidden = false;
