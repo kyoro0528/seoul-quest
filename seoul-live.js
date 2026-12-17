@@ -9,6 +9,17 @@
   var HOUR_WORDS = ["열두", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한"];
   var SINO = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
 
+  /* 気温（整数℃）→ 韓国語の読み。例: -2 → 영하 이, 0 → 영, 23 → 이십삼 */
+  function tempWord(t) {
+    var n = Math.round(t);
+    if (n === 0) return "영";
+    var a = Math.abs(n), s = "";
+    var tens = Math.floor(a / 10), ones = a % 10;
+    if (tens > 0) s += (tens > 1 ? SINO[tens] : "") + "십";
+    s += SINO[ones];
+    return (n < 0 ? "영하 " : "") + s;
+  }
+
   function minuteWord(m) {
     if (m === 0) return "";
     var tens = Math.floor(m / 10), ones = m % 10, s = "";
@@ -141,7 +152,7 @@
         '<span class="sl-wko" lang="ko">' + info.ko + "</span>" +
         '<span class="sl-wkana">' + info.kana + "・" + info.ja + "</span>";
       weatherEl.hidden = false;
-      weatherSentence = "지금 서울은 " + info.ko + ".";
+      weatherSentence = "지금 서울은 " + info.ko + ". 기온은 " + tempWord(temp) + " 도예요.";
       noteTextEl.textContent = weatherSentence;
     } catch (e) { /* 天気表示の失敗は無視して時刻だけ続ける */ }
   }
