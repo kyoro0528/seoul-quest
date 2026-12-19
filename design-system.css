@@ -807,3 +807,53 @@ body .primary,body .next{
 body .next{margin-top:12px}
 body .score{font-size:54px}
 body .score small{font-size:17px}
+
+/* ---------- v154: width & alignment standards ----------
+   Third design pass, following v148 (corporate polish) and v149
+   (study-page unification). Audit of every page family found the
+   content column and side gutters set independently per family:
+   - top shell / bottom nav 620px, study pages (.page) 680px,
+     guide & legal pages (.page) 760px, practice tools (.app:
+     vocabulary, mock guide, travel, dictation, mistakes,
+     shadowing, speaking, study-plan) 780px, vocabulary bottom
+     nav 780px, footer inner column 920px;
+   - side gutters at desktop widths: topbar 18-20px, hero
+     18-25px, content 16-22px, vocabulary quiz body 20px;
+   - top page full-bleed bands: hero gutter 22px, plan area
+     18px, stats/bento 16px, and at >=1024px the plan area
+     stayed at 18px while the other bands moved to 48px.
+   Standards, applied from 768px up so phone layouts are
+   unchanged: two content columns site-wide (study/top 680px,
+   guide/tools 760px), footer inner column 960px, one 24px
+   side gutter for topbar/hero/content/quiz body, and top-page
+   bands sharing one gutter (24px, 48px from 1024px). The
+   grammar page keeps its deliberate >=1024px 1180px sidebar
+   layout and the phrase-card show screen its 1100px
+   presentation width. No colors are set here, so the v146
+   dark layer keeps working unchanged. */
+:root{--ds-w-study:680px;--ds-w-guide:760px;--ds-gutter:24px}
+@media(min-width:768px){
+  body.home-design .shell{width:min(100%,var(--ds-w-study))}
+  body .bottom-nav{width:min(100%,var(--ds-w-study))}
+  body .app{width:min(100%,var(--ds-w-guide))}
+  body .bottom{width:min(100%,var(--ds-w-guide))}
+  body .topbar,body .hero,body .content,body .quiz-body{
+    padding-left:var(--ds-gutter);padding-right:var(--ds-gutter);
+  }
+  body .site-legal-footer{
+    padding-left:max(var(--ds-gutter),calc(50% - 480px));
+    padding-right:max(var(--ds-gutter),calc(50% - 480px));
+  }
+  body.home-design #home .dashboard,body.home-design #home .plan-area,
+  body.home-design .stats-band,body.home-design .bento{
+    padding-left:calc(50vw - 50% + var(--ds-gutter));
+    padding-right:calc(50vw - 50% + var(--ds-gutter));
+  }
+}
+@media(min-width:1024px){
+  body.home-design #home .dashboard,body.home-design #home .plan-area,
+  body.home-design .stats-band,body.home-design .bento{
+    padding-left:calc(50vw - 50% + 48px);
+    padding-right:calc(50vw - 50% + 48px);
+  }
+}
