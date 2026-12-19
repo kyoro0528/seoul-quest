@@ -96,7 +96,16 @@
 
   var WEEKDAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var lastMinuteKey = "";
+  var timeSentence = "";
   var weatherSentence = "";
+
+  /* 学習文は「時刻＋天気＋気温」をまとめて出す（天気未取得時は時刻だけ）。
+     タップ読み上げでも時・分の読み方を毎回練習できる。 */
+  function renderNote() {
+    noteTextEl.textContent = timeSentence && weatherSentence
+      ? timeSentence + " " + weatherSentence
+      : timeSentence || weatherSentence;
+  }
 
   function seoulParts(now) {
     if (fmt) {
@@ -132,9 +141,10 @@
       lastMinuteKey = key;
       dateEl.textContent = p.month + "월 " + p.day + "일 " + WEEKDAYS[p.weekday];
       var mw = minuteWord(p.minute);
-      var timeSentence = "지금 서울은 " + p.ampm + " " + HOUR_WORDS[p.hour % 12] + " 시" + (mw ? " " + mw : "") + "예요.";
-      noteTextEl.textContent = weatherSentence || timeSentence;
-      noteEl.dataset.timeSentence = timeSentence;
+      /* 분 は子音終わりなので 이에요、시 は母音終わりなので 예요 */
+      timeSentence = "서울은 지금 " + p.ampm + " " + HOUR_WORDS[p.hour % 12] + " 시" +
+        (mw ? " " + mw + "이에요." : "예요.");
+      renderNote();
     }
   }
 
@@ -152,8 +162,8 @@
         '<span class="sl-wko" lang="ko">' + info.ko + "</span>" +
         '<span class="sl-wkana">' + info.kana + "・" + info.ja + "</span>";
       weatherEl.hidden = false;
-      weatherSentence = "지금 서울은 " + info.ko + ". 기온은 " + tempWord(temp) + " 도예요.";
-      noteTextEl.textContent = weatherSentence;
+      weatherSentence = info.ko + ". 기온은 " + tempWord(temp) + " 도예요.";
+      renderNote();
     } catch (e) { /* 天気表示の失敗は無視して時刻だけ続ける */ }
   }
 
