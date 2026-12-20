@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><head><script>try{var t=localStorage.getItem("topikTheme");if(t==="dark"||((!t||t==="auto")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";else if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B2239">
+<title>触れる韓国地図｜地域の方言と旅行フレーズ</title>
+<meta name="description" content="韓国地図のソウル・釜山・済州など10地域をタップすると、その土地の方言と旅行で使えるフレーズが読み方・意味・音声つきで出ます。登録不要・無料。">
+<link rel="canonical" href="https://topik-study.pages.dev/korea-map">
+<meta property="og:type" content="website">
+<meta property="og:title" content="触れる韓国地図｜地域の方言と旅行フレーズ">
+<meta property="og:description" content="地図をタップして、ソウルから済州まで10地域の方言と旅行フレーズを音声つきで楽しめます。">
+<meta property="og:url" content="https://topik-study.pages.dev/korea-map"><meta property="og:image" content="https://images.pexels.com/videos/32531981/downtown-seoul-gyeongbokgung-gyeongbokgung-palace-korea-32531981.jpeg?auto=compress&cs=tinysrgb&w=1600"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="景福宮とソウルの街並み">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" href="./app-icon-192.png">
+<link rel="stylesheet" href="./korea-map.css?v=1">
+<meta property="og:site_name" content="TOPIK STUDY"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="触れる韓国地図｜地域の方言と旅行フレーズ"><meta name="twitter:description" content="地図をタップして、ソウルから済州まで10地域の方言と旅行フレーズを音声つきで楽しめます。"><meta name="twitter:image" content="https://images.pexels.com/videos/32531981/downtown-seoul-gyeongbokgung-gyeongbokgung-palace-korea-32531981.jpeg?auto=compress&cs=tinysrgb&w=1600"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="./design-system.css?v=9"></head>
+<body><main class="app"><div class="page-band">
+<div class="eyebrow">KOREA MAP</div>
+<h1>触れる韓国地図</h1>
+<p>地図の街をタップすると、その土地の方言と、旅行で使えるフレーズが出ます。韓国語をタップすると読み上げます。</p></div>
+<div class="map-layout">
+<div class="map-wrap">
+<svg class="korea-svg" viewBox="0 0 409 614" role="img" aria-label="韓国の地図（ソウル・仁川・江陵・大田・全州・光州・大邱・慶州・釜山・済州の10地域）">
+<defs>
+<linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" class="land-stop-a"/><stop offset="1" class="land-stop-b"/>
+</linearGradient>
+</defs>
+<path class="land" d="M73.6,114.4C78.2,108.7 95.8,98.8 110.4,93.6C125.0,88.4 143.4,88.4 161.0,83.2C178.6,78.0 200.1,67.6 216.2,62.4C232.3,57.2 246.9,51.1 257.6,52.0C268.3,52.9 274.5,60.7 280.6,67.6C286.7,74.5 289.5,85.3 294.4,93.6C299.3,101.9 303.9,107.1 310.0,117.5C316.2,127.9 323.8,142.7 331.2,156.0C338.6,169.3 349.6,183.7 354.2,197.6C358.8,211.5 358.5,223.6 358.8,239.2C359.1,254.8 357.1,275.1 356.0,291.2C355.0,307.3 353.9,323.3 352.4,335.9C350.8,348.6 350.8,357.8 346.8,367.1C342.9,376.5 335.6,385.7 328.4,392.1C321.2,398.5 311.3,400.4 303.6,405.6C295.9,410.8 290.1,421.5 282.4,423.3C274.8,425.0 266.3,415.0 257.6,416.0C248.9,417.0 239.2,426.6 230.0,429.5C220.8,432.5 211.6,433.7 202.4,433.7C193.2,433.7 184.0,428.5 174.8,429.5C165.6,430.6 156.4,438.7 147.2,439.9C138.0,441.1 128.8,438.5 119.6,436.8C110.4,435.1 99.2,433.0 92.0,429.5C84.8,426.1 77.9,423.5 76.4,416.0C74.8,408.5 79.1,396.9 82.8,384.8C86.5,372.7 94.9,357.1 98.4,343.2C102.0,329.3 106.6,313.7 104.0,301.6C101.4,289.5 90.5,280.8 82.8,270.4C75.1,260.0 61.5,249.6 58.0,239.2C54.4,228.8 58.0,216.7 61.6,208.0C65.3,199.3 75.0,195.0 80.0,187.2C85.1,179.4 88.9,168.7 92.0,161.2C95.1,153.7 100.0,148.0 98.4,142.5C96.9,136.9 86.9,132.6 82.8,127.9C78.7,123.2 69.0,120.1 73.6,114.4Z"/>
+<ellipse class="land" cx="90" cy="569" rx="46" ry="19"/>
+<text class="sea-label" x="352" y="250">東海</text>
+<text class="sea-label" x="34" y="330">黄海</text>
+<text class="sea-label" x="238" y="486">南海</text>
+</svg>
+<button type="button" class="marker side-r" data-region="seoul" style="left:32.13%;top:21.69%" aria-pressed="false" aria-label="ソウル"><span class="dot" aria-hidden="true"></span><span class="marker-label">ソウル</span></button>
+<button type="button" class="marker side-l" data-region="incheon" style="left:25.84%;top:23.56%" aria-pressed="false" aria-label="仁川"><span class="dot" aria-hidden="true"></span><span class="marker-label">仁川</span></button>
+<button type="button" class="marker side-l" data-region="gangneung" style="left:74.83%;top:18.64%" aria-pressed="false" aria-label="江陵"><span class="dot" aria-hidden="true"></span><span class="marker-label">江陵</span></button>
+<button type="button" class="marker side-r" data-region="daejeon" style="left:41.12%;top:42.37%" aria-pressed="false" aria-label="大田"><span class="dot" aria-hidden="true"></span><span class="marker-label">大田</span></button>
+<button type="button" class="marker side-l" data-region="jeonju" style="left:35.96%;top:51.36%" aria-pressed="false" aria-label="全州"><span class="dot" aria-hidden="true"></span><span class="marker-label">全州</span></button>
+<button type="button" class="marker side-l" data-region="gwangju" style="left:29.21%;top:62.54%" aria-pressed="false" aria-label="光州"><span class="dot" aria-hidden="true"></span><span class="marker-label">光州</span></button>
+<button type="button" class="marker side-l" data-region="daegu" style="left:68.54%;top:50.51%" aria-pressed="false" aria-label="大邱"><span class="dot" aria-hidden="true"></span><span class="marker-label">大邱</span></button>
+<button type="button" class="marker side-r" data-region="gyeongju" style="left:82.25%;top:51.02%" aria-pressed="false" aria-label="慶州"><span class="dot" aria-hidden="true"></span><span class="marker-label">慶州</span></button>
+<button type="button" class="marker side-r" data-region="busan" style="left:79.33%;top:62.2%" aria-pressed="false" aria-label="釜山"><span class="dot" aria-hidden="true"></span><span class="marker-label">釜山</span></button>
+<button type="button" class="marker side-r" data-region="jeju" style="left:22.02%;top:92.7%" aria-pressed="false" aria-label="済州"><span class="dot" aria-hidden="true"></span><span class="marker-label">済州</span></button>
+</div>
+<section class="region-card" id="regionCard" aria-live="polite" aria-label="選んだ地域の情報"></section>
+</div>
+<div class="chips" role="group" aria-label="地域を選ぶ">
+<button type="button" class="chip" data-region="seoul" aria-pressed="false">ソウル</button>
+<button type="button" class="chip" data-region="incheon" aria-pressed="false">仁川</button>
+<button type="button" class="chip" data-region="gangneung" aria-pressed="false">江陵</button>
+<button type="button" class="chip" data-region="daejeon" aria-pressed="false">大田</button>
+<button type="button" class="chip" data-region="jeonju" aria-pressed="false">全州</button>
+<button type="button" class="chip" data-region="gwangju" aria-pressed="false">光州</button>
+<button type="button" class="chip" data-region="daegu" aria-pressed="false">大邱</button>
+<button type="button" class="chip" data-region="gyeongju" aria-pressed="false">慶州</button>
+<button type="button" class="chip" data-region="busan" aria-pressed="false">釜山</button>
+<button type="button" class="chip" data-region="jeju" aria-pressed="false">済州</button>
+</div>
+<noscript><p class="notes">地図の切り替えにはJavaScriptが必要です。JavaScriptを有効にしてください。</p></noscript>
+<section class="notes" aria-label="触れる韓国地図についての注意">
+<p>方言は各地でよく知られた言い方を1つずつ紹介しています。実際の言い方は世代や場面で変わります。旅行では標準語のフレーズがどこでも通じます。</p>
+<p>音声は端末の韓国語音声（TTS）を使います。方言の抑揚までは再現されません。</p>
+<p>このページの閲覧は学習記録に保存されません。</p>
+</section>
+<a class="sub" href="./korean-phrase-cards">韓国語を見せる会話カードへ →</a>
+<a class="sub" href="./seoul-subway-guide">ソウルの地図・地下鉄ガイドへ →</a>
+<a class="sub" href="./">トップページへ戻る</a>
+</main>
+<script src="./korea-map.js?v=1"></script>
+<script src="./audio-toggle.js?v=2"></script>
+<script src="./site-footer.js?v=80"></script></body></html>
