@@ -10,6 +10,8 @@
         records are touched before the user actually navigates.
      3. Wake Lock: keep the screen on during mock exams.
      4. Badging: show the current study streak on the app icon.
+   5. Scroll reveal: headings and cards fade/rise in as they
+      enter the viewport (never on study question screens).
    Loaded on every page via site-footer.js injection, plus an
    explicit <script> tag on the pages without the shared footer.
    ============================================================ */
@@ -252,8 +254,78 @@ window.TopikModernTech = (() => {
     } catch (_) { /* theme toggle is an enhancement */ }
   }
 
+
+  /* ---------- 5. Scroll reveal ---------- */
+  // Headings and cards fade in with a slight rise as they enter the
+  // viewport. Safety rules:
+  // - reduced-motion or no IntersectionObserver: nothing is hidden.
+  // - elements already in view at setup are left untouched, so the
+  //   first screen never waits and there is no flash of hidden text.
+  // - study screens (questions / choices / explanations) are not
+  //   targeted; selectors cover the top page and guide headings.
+  // - the hidden state is only ever added by this script, so with
+  //   JavaScript disabled or failing, everything stays visible.
+  function installScrollReveal() {
+    try {
+      if (reducedMotion()) return;
+      if (!('IntersectionObserver' in window)) return;
+      const selectors = [
+        '#home .purpose-grid a', '#home .home-entry-card',
+        '#home-catalog .seo-link', '.learning-menu-card',
+        '.dash-grid .dash-card',
+        '#home h2', '.stats-band h2', '.bento h2', '.seo-home h2',
+        '.menu-section-title',
+        '.page-band .eyebrow', '.page-band h1',
+        '.content h2', 'article h2', '.toc li'
+      ];
+      const seen = new Set();
+      const targets = [];
+      selectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el, i) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+          const hidden = !el.offsetParent &&
+            getComputedStyle(el).position !== 'fixed';
+          if (!hidden &&
+              el.getBoundingClientRect().top < innerHeight * 0.92) return;
+          el.classList.add('rv-item');
+          const delay = (i % 6) * 60;
+          el.dataset.rvDelay = String(delay);
+          el.style.transitionDelay = delay + 'ms';
+          targets.push(el);
+        });
+      });
+      if (!targets.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          io.unobserve(el);
+          el.classList.add('rv-in');
+          const delay = parseInt(el.dataset.rvDelay || '0', 10);
+          setTimeout(() => {
+            el.classList.remove('rv-item', 'rv-in');
+            el.style.transitionDelay = '';
+            delete el.dataset.rvDelay;
+          }, delay + 700);
+        });
+      }, { threshold: 0.12 });
+      targets.forEach((el) => io.observe(el));
+    } catch (_) {
+      document.querySelectorAll('.rv-item').forEach((el) => {
+        el.classList.remove('rv-item', 'rv-in');
+        el.style.transitionDelay = '';
+      });
+    }
+  }
+
   /* ---------- install ---------- */
   installThemeToggle();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installScrollReveal, { once: true });
+  } else {
+    installScrollReveal();
+  }
   installSpeculationRules();
   if ('setAppBadge' in navigator) {
     if (document.readyState === 'loading') {
