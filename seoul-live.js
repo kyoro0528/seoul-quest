@@ -207,9 +207,32 @@
   }
   noteEl.addEventListener("click", speakNote);
 
-  renderClock();
+  /* タブが非表示の間は毎秒の時計更新と天気取得を止めて電池・通信を節約し、
+     戻ってきたら即座に現在時刻へ合わせ、天気も古ければ取り直す。 */
+  var clockTimer = null;
+  var weatherTimer = null;
+  var lastWeatherAt = 0;
+  var WEATHER_INTERVAL = 30 * 60 * 1000;
+  var fetchWeatherBase = fetchWeather;
+  fetchWeather = function () {
+    lastWeatherAt = Date.now();
+    fetchWeatherBase();
+  };
+  function startTimers() {
+    if (clockTimer !== null) return;
+    renderClock();
+    clockTimer = setInterval(renderClock, 1000);
+    if (Date.now() - lastWeatherAt >= WEATHER_INTERVAL) fetchWeather();
+    weatherTimer = setInterval(fetchWeather, WEATHER_INTERVAL);
+  }
+  function stopTimers() {
+    if (clockTimer !== null) { clearInterval(clockTimer); clockTimer = null; }
+    if (weatherTimer !== null) { clearInterval(weatherTimer); weatherTimer = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopTimers(); else startTimers();
+  });
+
   root.hidden = false;
-  setInterval(renderClock, 1000);
-  fetchWeather();
-  setInterval(fetchWeather, 30 * 60 * 1000);
+  startTimers();
 })();
