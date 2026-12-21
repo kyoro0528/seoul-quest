@@ -1,18 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="TOPIK STUDYのマスコット「ホヤ」の応援ポーズ。縞模様がハングルの子音の形をした虎">
   <title>ホヤ（호야）・応援ポーズ</title>
+  <style>
+    /* Cheering pose: arms wave gently, sparkles twinkle. Inside the SVG,
+       so it runs wherever the image is shown as an image. */
+    .hoya-arm-l{transform-box:view-box;transform-origin:46px 140px;animation:hoya-wave-l 1.6s ease-in-out infinite alternate}
+    .hoya-arm-r{transform-box:view-box;transform-origin:154px 140px;animation:hoya-wave-r 1.6s ease-in-out infinite alternate}
+    @keyframes hoya-wave-l{from{transform:rotate(0deg)}to{transform:rotate(-5deg)}}
+    @keyframes hoya-wave-r{from{transform:rotate(0deg)}to{transform:rotate(5deg)}}
+    .hoya-sparkle{transform-box:fill-box;transform-origin:50% 50%;animation:hoya-twinkle 1.8s ease-in-out infinite alternate}
+    .hoya-sparkle-late{animation-delay:.9s}
+    @keyframes hoya-twinkle{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.12)}}
+    @media (prefers-reduced-motion:reduce){.hoya-arm-l,.hoya-arm-r,.hoya-sparkle{animation:none}}
+  </style>
   <!-- body -->
   <path d="M52 200v-22c0-17 21-30 48-30s48 13 48 30v22z" fill="#ee9426"/>
   <ellipse cx="100" cy="185" rx="27" ry="14" fill="#fff3df"/>
   <!-- belly stripe: ㅇ -->
   <circle cx="100" cy="184" r="6.5" fill="none" stroke="#102a43" stroke-width="4.5" opacity=".8"/>
   <!-- raised arms -->
-  <path d="M46 140q-20-8-24-38" fill="none" stroke="#f6a83c" stroke-width="17" stroke-linecap="round"/>
-  <path d="M154 140q20-8 24-38" fill="none" stroke="#f6a83c" stroke-width="17" stroke-linecap="round"/>
-  <circle cx="21" cy="98" r="8" fill="#fff3df"/>
-  <circle cx="179" cy="98" r="8" fill="#fff3df"/>
+  <g class="hoya-arm-l"><path d="M46 140q-20-8-24-38" fill="none" stroke="#f6a83c" stroke-width="17" stroke-linecap="round"/><circle cx="21" cy="98" r="8" fill="#fff3df"/></g>
+  <g class="hoya-arm-r"><path d="M154 140q20-8 24-38" fill="none" stroke="#f6a83c" stroke-width="17" stroke-linecap="round"/><circle cx="179" cy="98" r="8" fill="#fff3df"/></g>
   <!-- sparkles -->
-  <path d="M20 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b84b"/>
-  <path d="M180 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b84b"/>
+  <path class="hoya-sparkle" d="M20 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b84b"/>
+  <path class="hoya-sparkle hoya-sparkle-late" d="M180 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b84b"/>
   <!-- ears -->
   <circle cx="54" cy="48" r="19" fill="#f6a83c"/>
   <circle cx="146" cy="48" r="19" fill="#f6a83c"/>
