@@ -606,3 +606,75 @@ body.home-design #home .sl-speak:active .sl-note-text{opacity:.75}
 @media(prefers-reduced-motion:reduce){
   body.home-design #home .sl-dot{animation:none}
 }
+
+/* ---------- Seoul photo slider (v161) ---------- */
+body.home-design .seoul-slider{
+  position:relative;margin:0 calc(50% - 50vw);overflow:hidden;
+  background:var(--hd-navy-950);aspect-ratio:16/7;max-height:520px;
+  border-bottom:2px solid transparent;
+  background-image:linear-gradient(var(--hd-navy-950),var(--hd-navy-950)),
+    linear-gradient(90deg,transparent,var(--hd-gold),transparent);
+  background-origin:padding-box,border-box;background-clip:padding-box,border-box;
+}
+body.home-design .ss-slide{
+  position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;
+  transition:opacity .9s ease;
+}
+body.home-design .ss-slide.is-active{opacity:1;pointer-events:auto}
+body.home-design .ss-slide img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+body.home-design .ss-slide.is-active img{animation:ss-kenburns 7s ease-out both}
+@keyframes ss-kenburns{from{transform:scale(1.06)}to{transform:scale(1)}}
+body.home-design .ss-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,26,44,.28) 0%,rgba(8,26,44,0) 34%,rgba(8,26,44,0) 55%,rgba(8,26,44,.72) 100%);
+}
+body.home-design .ss-eyebrow{
+  position:absolute;top:18px;left:24px;z-index:3;
+  background:rgba(8,26,44,.42);border:1px solid rgba(239,212,147,.55);
+  color:var(--hd-gold-lt);border-radius:999px;padding:6px 14px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+body.home-design .ss-caption{
+  position:absolute;left:24px;bottom:22px;z-index:3;color:#fff;
+  border-top:2px solid var(--hd-gold);padding-top:10px;max-width:min(78vw,480px);
+}
+body.home-design .ss-caption .ss-ko{
+  display:block;font-size:clamp(22px,4.6vw,34px);font-weight:800;line-height:1.25;
+  letter-spacing:.06em;text-shadow:0 2px 14px rgba(8,26,44,.55);
+}
+body.home-design .ss-caption .ss-sub{
+  display:block;margin-top:4px;font-size:13px;color:#E8EEF4;line-height:1.6;
+  text-shadow:0 1px 8px rgba(8,26,44,.6);
+}
+body.home-design .ss-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:44px;height:44px;border-radius:999px;border:1px solid rgba(239,212,147,.55);
+  background:rgba(8,26,44,.42);color:#fff;font-size:20px;line-height:1;cursor:pointer;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+body.home-design .ss-prev{left:16px}
+body.home-design .ss-next{right:16px}
+body.home-design .ss-arrow:hover{background:rgba(8,26,44,.66)}
+body.home-design .ss-dots{
+  position:absolute;right:24px;bottom:26px;z-index:4;display:flex;gap:8px;
+}
+body.home-design .ss-dot{
+  width:10px;height:10px;border-radius:999px;border:0;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.45);transition:background .3s ease,transform .3s ease;
+}
+body.home-design .ss-dot.is-active{background:var(--hd-gold-lt);transform:scale(1.35)}
+@media (max-width:767px){
+  body.home-design .seoul-slider{aspect-ratio:4/3;max-height:none}
+  body.home-design .ss-eyebrow{top:14px;left:16px}
+  body.home-design .ss-caption{left:16px;bottom:34px}
+  body.home-design .ss-dots{right:16px;bottom:16px}
+  body.home-design .ss-arrow{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body.home-design .ss-slide{transition:none}
+  body.home-design .ss-slide.is-active img{animation:none}
+  body.home-design .ss-dot{transition:none}
+}
