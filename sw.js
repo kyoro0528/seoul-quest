@@ -1,10 +1,10 @@
-const CACHE_NAME = 'topik-study-v161';
+const CACHE_NAME = 'topik-study-v162';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=39', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=2',
   '/korea-travel-preparation', '/travel-preparation.js',
   '/seoul-subway-guide', '/seoul-subway-guide.css?v=2', '/seoul-subway-guide.js',
-  '/', '/index.html', '/seoul-map.js', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=1', '/app-icon-192.png',
+  '/', '/index.html', '/seoul-map.js', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=2', '/app-icon-192.png',
   '/app-icon-512.png', '/apple-touch-icon.png', '/cafe-scene.png',
   '/vocab.js', '/vocab-extra.js', '/vocab-level2.js',
   '/study-explanations.js', '/roadmap-questions.js', '/mock-exam.js?v=43', '/mock-detail.js?v=7', '/result-viz.css?v=6', '/result-viz.js?v=2', '/exam-pdf.js', '/site-footer.js?v=80', '/back-to-top.js?v=1', '/audio-toggle.js?v=2', '/learning-storage.js', '/learning-bootstrap.js', '/topik1-vocabulary',
@@ -13,7 +13,7 @@ const CORE_FILES = [
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=2',
   '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=2',
-  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=1', '/home-design.css?v=9', '/seoul-live.js?v=5', '/design-system.css?v=9', '/modern-tech.js?v=3'
+  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=1', '/home-design.css?v=10', '/seoul-live.js?v=5', '/design-system.css?v=9', '/modern-tech.js?v=3'
 ];
 
 self.addEventListener('install', event => {

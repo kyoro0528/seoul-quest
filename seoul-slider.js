@@ -1,4 +1,4 @@
-/* Seoul photo slider (cache v161)
+/* Seoul photo slider (cache v162)
    Auto crossfade carousel under the hero. Pauses on hover, focus,
    hidden tab and when scrolled out of view. No autoplay when the
    user prefers reduced motion. Swipe + dots + arrows for manual
@@ -10,6 +10,7 @@
   var slides = Array.prototype.slice.call(root.querySelectorAll('.ss-slide'));
   if (slides.length < 2) return;
   var dotsBox = root.querySelector('.ss-dots');
+  var toggleBtn = root.querySelector('.ss-toggle');
   var prevBtn = root.querySelector('.ss-prev');
   var nextBtn = root.querySelector('.ss-next');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,6 +19,7 @@
   var hovering = false;
   var focused = false;
   var inView = false;
+  var userPaused = reduceMotion.matches;
   var INTERVAL = 5500;
 
   var dots = slides.map(function (slide, i) {
@@ -48,7 +50,7 @@
     render();
   }
   function canPlay() {
-    return !reduceMotion.matches && !hovering && !focused && inView && !document.hidden;
+    return !userPaused && !hovering && !focused && inView && !document.hidden;
   }
   function stop() {
     if (timer) { clearInterval(timer); timer = null; }
@@ -60,12 +62,28 @@
   }
   function restart() { start(); }
 
+  function syncToggle() {
+    if (!toggleBtn) return;
+    toggleBtn.classList.toggle('is-paused', userPaused);
+    toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-label', userPaused
+      ? '写真の自動切り替えを再開' : '写真の自動切り替えを一時停止');
+  }
+  if (toggleBtn) toggleBtn.addEventListener('click', function () {
+    userPaused = !userPaused;
+    syncToggle();
+    if (userPaused) stop(); else start();
+  });
+  syncToggle();
   if (prevBtn) prevBtn.addEventListener('click', function () { go(index - 1); restart(); });
   if (nextBtn) nextBtn.addEventListener('click', function () { go(index + 1); restart(); });
 
   root.addEventListener('mouseenter', function () { hovering = true; stop(); });
   root.addEventListener('mouseleave', function () { hovering = false; start(); });
-  root.addEventListener('focusin', function () { focused = true; stop(); });
+  root.addEventListener('focusin', function (e) {
+    if (e.target === toggleBtn) return;
+    focused = true; stop();
+  });
   root.addEventListener('focusout', function (e) {
     if (!root.contains(e.relatedTarget)) { focused = false; start(); }
   });
@@ -76,7 +94,9 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });
-  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', start);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function () {
+    if (reduceMotion.matches) { userPaused = true; syncToggle(); stop(); }
+  });
 
   /* Swipe: horizontal intent only, vertical scroll untouched. */
   var startX = null, startY = null;
