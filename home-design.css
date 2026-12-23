@@ -732,3 +732,10 @@ body.home-design #home .site-intro .eyebrow{box-shadow:0 0 0 1px rgba(239,212,14
   body.home-design #home .dashboard::after,
   body.home-design #home .site-intro h1 .h1-ko{animation:none}
 }
+
+/* v182 travel menu groups */
+body.home-design .travel-group-title{margin:28px 0 4px;font-size:15px;font-weight:800;letter-spacing:.08em;color:var(--hd-ink,#0B2239);display:flex;align-items:center;gap:10px}
+body.home-design .travel-group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#C2A054,transparent)}
+body.home-design .travel-utility-card>span:first-child{color:#17456E;line-height:0}
+html[data-theme="dark"] body.home-design .travel-group-title{color:#E8EEF4}
+html[data-theme="dark"] body.home-design .travel-utility-card>span:first-child{color:#EFD493}
