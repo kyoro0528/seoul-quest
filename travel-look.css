@@ -1,0 +1,143 @@
+/* Travel pages look upgrade (v181). Shared layer loaded after
+   design-system.css on travel pages only. Content unchanged.
+   Hero photos: Pexels (stable images.pexels.com URLs, w=1200),
+   navy overlay keeps white text readable in light and dark mode.
+   Colours go through --ds-* tokens so dark mode flips. */
+
+/* ---------- hero with photo ---------- */
+.travel-hero{
+  --hero-photo:none;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:54px 28px 46px;color:#F4EFE3;
+  background:linear-gradient(135deg,#0B2239,#17456E);
+  border-bottom:5px solid var(--ds-gold);
+  border-radius:0 0 24px 24px;
+}
+.travel-hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-image:var(--hero-photo);
+  background-size:cover;background-position:center 42%;
+}
+.travel-hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(8,26,44,.88) 0%,rgba(11,34,57,.72) 52%,rgba(23,69,110,.38) 100%),
+             linear-gradient(0deg,rgba(8,26,44,.55),transparent 55%);
+}
+html[data-theme="dark"] .travel-hero{
+  background:linear-gradient(135deg,#0B2239,#17456E);
+  border-bottom:5px solid var(--ds-gold);
+}
+html[data-theme="dark"] .travel-hero::after{
+  background:linear-gradient(100deg,rgba(5,17,29,.93) 0%,rgba(8,26,44,.82) 52%,rgba(16,49,79,.55) 100%),
+             linear-gradient(0deg,rgba(5,17,29,.65),transparent 55%);
+}
+.travel-hero .eyebrow{
+  display:inline-block;padding:5px 12px;border:1px solid rgba(239,212,147,.55);
+  border-radius:99px;color:var(--ds-gold-lt);letter-spacing:.18em;
+  font-weight:700;font-size:12px;background:rgba(8,26,44,.35);
+}
+.travel-hero h1{
+  color:#fff;font-size:clamp(30px,6vw,42px);line-height:1.3;
+  margin:14px 0 10px;text-shadow:0 2px 18px rgba(5,17,29,.55);
+  text-wrap:balance;
+}
+.travel-hero p{max-width:34em;line-height:1.85;text-shadow:0 1px 10px rgba(5,17,29,.6)}
+.travel-hero p[lang=ko]{color:var(--ds-gold-lt);font-size:20px;font-weight:700}
+html[data-theme="dark"] .travel-hero p[lang=ko]{color:var(--ds-gold-lt)}
+.travel-hero small{
+  display:inline-block;margin-top:14px;padding:5px 12px;border-radius:99px;
+  background:rgba(8,26,44,.45);color:#DCE5EE;font-size:12px;
+}
+html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
+
+/* per-page hero photos (subject verified on Pexels, 2026-12-23) */
+.subway-hero{--hero-photo:url('https://images.pexels.com/photos/19271594/pexels-photo-19271594.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.airport-hero{--hero-photo:url('https://images.pexels.com/photos/32211620/pexels-photo-32211620.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.tips-hero{--hero-photo:url('https://images.pexels.com/photos/31414671/pexels-photo-31414671.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.seasons-hero{--hero-photo:url('https://images.pexels.com/photos/32133726/pexels-photo-32133726.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.busan-hero{--hero-photo:url('https://images.pexels.com/photos/19033445/pexels-photo-19033445.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.jeju-hero{--hero-photo:url('https://images.pexels.com/photos/33097914/pexels-photo-33097914.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.gj-hero{--hero-photo:url('https://images.pexels.com/photos/33659841/pexels-photo-33659841.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.food-hero{--hero-photo:url('https://images.pexels.com/photos/20036090/pexels-photo-20036090.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.spots-hero{--hero-photo:url('https://images.pexels.com/photos/11870589/pexels-photo-11870589.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.shopping-hero{--hero-photo:url('https://images.pexels.com/photos/31783000/pexels-photo-31783000.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.mc-hero{--hero-photo:url('https://images.pexels.com/photos/6896969/pexels-photo-6896969.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.is-hero{--hero-photo:url('https://images.pexels.com/photos/32001107/pexels-photo-32001107.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.prep-hero{--hero-photo:url('https://images.pexels.com/photos/31909231/pexels-photo-31909231.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.phrase-hero{--hero-photo:url('https://images.pexels.com/photos/13679285/pexels-photo-13679285.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+
+/* ---------- hub / in-page nav ---------- */
+.travel-hub{gap:12px;padding:22px 24px 6px}
+.travel-hub a{border-radius:18px;padding:16px 14px}
+.travel-hub a>span{font-size:25px;line-height:1}
+.guide-nav{
+  padding:12px 16px;gap:9px;
+  background:color-mix(in srgb,var(--ds-bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.guide-nav a{padding:10px 16px;box-shadow:inset 0 -2px 0 var(--ds-line-soft)}
+
+/* ---------- sections: rhythm and type hierarchy ---------- */
+.travel-section{padding:38px 24px 10px}
+.travel-section h2{
+  font-size:clamp(22px,4.5vw,26px);line-height:1.4;
+  padding-left:14px;margin:0 0 16px;
+}
+.travel-section h3{font-size:18px;line-height:1.5;margin:26px 0 10px;color:var(--ds-ink)}
+.travel-section p{line-height:1.9}
+.travel-section li{line-height:1.85}
+
+/* ---------- cards, tables, phrases: one soft-surface language ---------- */
+.sign-grid{gap:14px}
+.sign-grid article,.phrase-card{
+  border-radius:18px;padding:20px;
+  box-shadow:inset 0 3px 0 var(--ds-gold);
+}
+.table-wrap{border-radius:18px;padding:8px}
+.access-table thead th{background:var(--ds-surface);border-radius:10px 10px 0 0}
+.travel-details{border-radius:16px}
+.travel-details>summary{padding:16px 18px}
+.phrase-audio{
+  background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));
+  border-radius:12px;box-shadow:inset 0 -3px 0 var(--ds-gold);
+}
+.sources{opacity:.92}
+.sources h2{font-size:20px}
+
+@media(hover:hover){
+  .sign-grid article,.phrase-card{transition:transform .18s ease}
+  .sign-grid article:hover,.phrase-card:hover{transform:translateY(-2px)}
+  .phrase-audio{transition:filter .15s ease}
+  .phrase-audio:hover{filter:brightness(1.12)}
+  .guide-nav a{transition:background .15s ease,transform .15s ease}
+  .guide-nav a:hover{transform:translateY(-1px)}
+}
+
+/* ---------- scroll reveal (CSS-only, progressive) ----------
+   modern-tech.js reveal selectors do not cover travel pages,
+   so use view() timelines where supported; elsewhere content
+   is simply visible as before. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .travel-section h2,.sign-grid article,.phrase-card,.travel-hub a{
+      animation:travel-rise .6s ease both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+    @keyframes travel-rise{
+      from{opacity:0;transform:translateY(16px)}
+      to{opacity:1;transform:none}
+    }
+  }
+}
+
+@media(max-width:560px){
+  .travel-hero{padding:40px 20px 34px;border-radius:0 0 20px 20px}
+  .travel-hub{padding:16px 16px 2px}
+  .travel-section{padding:30px 16px 6px}
+  .sign-grid article,.phrase-card{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sign-grid article,.phrase-card,.phrase-audio,.guide-nav a{transition:none}
+  .sign-grid article:hover,.phrase-card:hover,.guide-nav a:hover{transform:none}
+}
