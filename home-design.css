@@ -607,7 +607,7 @@ body.home-design #home .sl-speak:active .sl-note-text{opacity:.75}
   body.home-design #home .sl-dot{animation:none}
 }
 
-/* ---------- Seoul photo slider (v161) ---------- */
+/* ---------- Seoul photo slider (v161, pause toggle v162) ---------- */
 body.home-design .seoul-slider{
   position:relative;margin:0 calc(50% - 50vw);overflow:hidden;
   background:var(--hd-navy-950);aspect-ratio:16/7;max-height:520px;
@@ -666,6 +666,17 @@ body.home-design .ss-dot{
   background:rgba(255,255,255,.45);transition:background .3s ease,transform .3s ease;
 }
 body.home-design .ss-dot.is-active{background:var(--hd-gold-lt);transform:scale(1.35)}
+body.home-design .ss-toggle{
+  position:absolute;top:14px;right:16px;z-index:4;
+  width:44px;height:44px;border-radius:999px;border:1px solid rgba(239,212,147,.55);
+  background:rgba(8,26,44,.42);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+body.home-design .ss-toggle:hover{background:rgba(8,26,44,.66)}
+body.home-design .ss-toggle .ss-icon-play{display:none}
+body.home-design .ss-toggle.is-paused .ss-icon-play{display:block}
+body.home-design .ss-toggle.is-paused .ss-icon-pause{display:none}
 @media (max-width:767px){
   body.home-design .seoul-slider{aspect-ratio:4/3;max-height:none}
   body.home-design .ss-eyebrow{top:14px;left:16px}
