@@ -28,3 +28,34 @@ button,input{font:inherit}button{cursor:pointer;min-height:48px}button:focus-vis
 .travel-hero p{color:#DCE5EE;margin:0 0 6px;font-size:15px;line-height:1.8}
 .travel-hero small{color:#B9C9DA}
 @media(max-width:520px){.travel-hero{padding:26px 18px 24px}}
+
+/* ---------- v167: bring phrase cards up to the study-page
+   standard (navy/gold tokens instead of the old teal palette,
+   soft surfaces, pill chips, 10-16px radius). Colours go
+   through --ds-* tokens so dark mode flips automatically;
+   pressed/selected meaning colours stay. ---------- */
+.categories button{border:none;border-radius:99px;background:var(--ds-track);color:var(--ds-ink);min-height:44px;padding:10px 18px;font-weight:700}
+.categories [aria-pressed=true]{background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));color:#fff}
+.show-card{border:none;border-radius:16px;background:var(--ds-surface)}
+.show-card small{color:var(--ds-gold-dk);font-weight:700;letter-spacing:.08em}
+.show-card p{color:var(--ds-blue)}
+.show-card button{border-radius:10px;background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));min-height:48px}
+.saved-tools button,.show-card .save-phrase{border:none;border-radius:10px;background:var(--ds-track);color:var(--ds-navy-700);min-height:44px}
+.saved-tools [aria-pressed=true],.show-card .save-phrase[aria-pressed=true]{background:var(--ds-track);color:var(--ds-gold-dk);box-shadow:inset 0 0 0 2px var(--ds-gold)}
+.destination-builder>input{border:none;border-radius:10px;background:var(--ds-track);color:var(--ds-ink)}
+.destination-builder>button{border-radius:10px;background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));min-height:48px}
+#destinationPreview{border-radius:14px;background:var(--ds-track)}
+#openReplies,#backToQuestion{border:none;border-radius:10px;background:var(--ds-track);color:var(--ds-navy-700);min-height:44px}
+.quick-search button,#resetFilters{border:none;border-radius:99px;background:var(--ds-track);color:var(--ds-navy-700);min-height:44px}
+.reply-option{border:none;border-radius:14px;background:var(--ds-surface);color:var(--ds-ink)}
+.reply-option span{color:var(--ds-text-2)}
+#replyQuestion{border-radius:14px;background:var(--ds-track)}
+#selectedReply:not(:empty){border-radius:14px;background:var(--ds-track)}
+.close-show{border-radius:10px;background:var(--ds-track);color:var(--ds-navy-700)}
+.show-actions button{border:none;border-radius:10px;background:var(--ds-track);color:var(--ds-navy-700)}
+@media(hover:hover){
+  .categories button,.quick-search button{transition:background .15s ease,color .15s ease}
+  .categories button:hover,.quick-search button:hover{background:var(--ds-line-soft)}
+  .show-card button:hover,.destination-builder>button:hover{filter:brightness(1.07)}
+}
+@media(prefers-reduced-motion:reduce){.categories button,.quick-search button{transition:none}}
