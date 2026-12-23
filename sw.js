@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v173';
+const CACHE_NAME = 'topik-study-v174';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=40', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=3',
@@ -9,6 +9,7 @@ const CORE_FILES = [
   '/seoul-seasons', '/seoul-seasons.css?v=1', '/seoul-seasons.js?v=1',
   '/busan-travel-guide', '/busan-travel-guide.css?v=1', '/busan-travel-guide.js?v=1',
   '/seoul-food-guide', '/seoul-food-guide.css?v=1', '/seoul-food-guide.js?v=1',
+  '/seoul-spots-phrases', '/seoul-spots-phrases.css?v=1', '/seoul-spots-phrases.js?v=1',
   '/', '/index.html', '/seoul-map.js', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=2', '/hero-glow.js?v=1', '/app-icon-192.png',
   '/app-icon-512.png', '/apple-touch-icon.png', '/cafe-scene.png',
   '/vocab.js', '/vocab-extra.js', '/vocab-level2.js',
