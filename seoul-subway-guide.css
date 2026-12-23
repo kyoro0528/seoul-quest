@@ -56,3 +56,16 @@ html[data-theme="dark"] .subway-info-head span[lang=ko]{color:#8FBEEC}
 html[data-theme="dark"] .subway-info-kana,html[data-theme="dark"] .subway-map-note,html[data-theme="dark"] #subwayMapStatus,html[data-theme="dark"] .subway-map-tools span{color:#B9C9DA}
 html[data-theme="dark"] .subway-map-tools button{background:#1B3A56;color:#E8EEF4}
 @media (prefers-reduced-motion: reduce){.subway-map-svg *{transition:none!important;animation:none!important}}
+
+/* station sights (v173) */
+.subway-spots{margin:12px 0 14px;padding-top:12px;border-top:1px solid #E3D9C4}
+.subway-spots-head{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.08em;color:#8A6D2F}
+.subway-spots-list{margin:0;padding:0;list-style:none}
+.subway-spots-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:5px 0}
+.subway-spots-list strong{font-size:15px}
+.subway-spot-ko{color:#17456E;font-weight:700;font-size:14px}
+.subway-spot-access{margin-left:auto;font-size:13px;color:#5D7183;white-space:nowrap}
+html[data-theme="dark"] .subway-spots{border-top-color:#2A4A66}
+html[data-theme="dark"] .subway-spots-head{color:#EFD493}
+html[data-theme="dark"] .subway-spot-ko{color:#8FBEEC}
+html[data-theme="dark"] .subway-spot-access{color:#B9C9DA}
