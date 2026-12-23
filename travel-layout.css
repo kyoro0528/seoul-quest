@@ -25,3 +25,29 @@
 .travel-hub a{border-color:transparent}
 .prep-card>a{border:none;background:#F5F1E6;border-radius:0}
 .prep-filter button{border-color:transparent;background:#F5F1E6}
+
+/* ---------- v167: bring travel pages up to the study-page
+   standard (soft surfaces instead of boxed cards, pill chips,
+   gold accents, 10-16px radius). Colours go through --ds-*
+   tokens so dark mode flips automatically. ---------- */
+.travel-hub{background:transparent}
+.travel-hub a{border:none;border-radius:16px;background:var(--ds-surface);color:var(--ds-ink);box-shadow:inset 0 -3px 0 var(--ds-line-soft)}
+.travel-hub a[aria-current=page]{border:none;padding:14px 12px;background:linear-gradient(130deg,var(--ds-navy-700),var(--ds-navy-900));color:#fff;box-shadow:inset 0 -3px 0 var(--ds-gold)}
+.travel-hub a[aria-current=page] small{color:#DCE5EE}
+.travel-hub small{color:var(--ds-text-2)}
+.guide-nav{background:var(--ds-bg);border-bottom:1px solid var(--ds-line-soft)}
+.guide-nav a{border-radius:99px;background:var(--ds-track);color:var(--ds-navy-700);text-decoration:none;font-weight:700}
+.travel-section h2{padding-left:12px;border-left:5px solid var(--ds-blue);border-image:linear-gradient(180deg,var(--ds-gold),var(--ds-navy-800)) 1}
+.travel-details{border:none;border-radius:14px;background:var(--ds-surface)}
+.travel-details>summary{padding:14px 16px;color:var(--ds-navy-700)}
+.travel-details[open]>summary{border-bottom:1px solid var(--ds-line-soft)}
+.prep-card>a{border:none;border-radius:10px;background:var(--ds-track);color:var(--ds-navy-700)}
+.prep-filter{background:transparent;border-bottom:1px solid var(--ds-line-soft)}
+.prep-filter button{border:none;border-radius:99px;background:var(--ds-track);color:var(--ds-navy-700)}
+.prep-filter button[aria-pressed=true]{background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));color:#fff}
+@media(hover:hover){
+  .travel-hub a{transition:transform .18s ease,box-shadow .18s ease}
+  .travel-hub a:hover{transform:translateY(-2px);box-shadow:inset 0 -3px 0 var(--ds-gold)}
+  .guide-nav a:hover{background:var(--ds-line-soft)}
+}
+@media(prefers-reduced-motion:reduce){.travel-hub a{transition:none}.travel-hub a:hover{transform:none}}

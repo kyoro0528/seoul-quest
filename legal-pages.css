@@ -26,3 +26,28 @@ input,select,textarea{border:none;background:#EFEAE0;border-radius:0}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #1E5B9E;outline-offset:2px}
 body .site-legal-footer a:focus-visible{outline-color:#EFD493}
 .back{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- v167: bring info/legal pages up to the study-page
+   standard (navy gradient hero band with gold rule, tracked
+   labels, soft surfaces, 10px button radius). Colours go through
+   --ds-* tokens so dark mode flips automatically; the hero keeps
+   its gradient in dark mode like the study pages. ---------- */
+.page{background:var(--ds-bg)}
+.hero{padding:38px 24px 30px;color:#fff;background:linear-gradient(130deg,var(--ds-navy-700),var(--ds-navy-900));border-bottom:5px solid var(--ds-gold)}
+html[data-theme="dark"] body .hero{background:linear-gradient(130deg,#17456E,#0B2239)}
+.hero h1{color:#fff;font-weight:800;margin:0 0 10px}
+.hero p{color:#DCE5EE;font-size:14.5px;line-height:1.75}
+.content{padding:32px 24px 56px}
+.content section{padding:26px 0;border-bottom:1px solid var(--ds-line-soft)}
+.content h2{font-size:21px;padding-left:12px;border-left:5px solid var(--ds-blue);border-image:linear-gradient(180deg,var(--ds-gold),var(--ds-navy-800)) 1}
+.content h3{font-size:17px}
+p,li{font-size:14.5px;line-height:1.85;color:var(--ds-ink)}
+.summary{padding:16px 18px;background:var(--ds-track);border-left:5px solid var(--ds-gold);border-radius:0 14px 14px 0;font-size:13.5px;line-height:1.8}
+.card{padding:18px;background:var(--ds-surface);border-radius:16px}
+.badge{background:var(--ds-track);color:var(--ds-gold-dk);letter-spacing:.08em;padding:4px 10px}
+.timeline li{padding:16px 18px;background:var(--ds-surface);border-left:4px solid var(--ds-gold);border-radius:0 14px 14px 0}
+.timeline time{color:var(--ds-gold-dk);letter-spacing:.08em}
+.button,.submit{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;border-radius:10px;background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700));color:#fff;font-weight:700}
+input,select,textarea{padding:13px 14px;background:var(--ds-track);border-radius:10px;color:var(--ds-ink)}
+@media(hover:hover){.button:hover,.submit:hover{filter:brightness(1.07)}}
+@media(max-width:560px){.hero{padding:30px 18px 24px}.content{padding:26px 18px 48px}}

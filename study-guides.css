@@ -89,3 +89,28 @@ section{background:transparent;border:0;border-top:1px solid var(--line);border-
 .brand{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px}
 .toc li{padding:10px 0}
 @media(max-width:560px){.back{font-size:12px}}
+
+/* ---------- v167: final lift of guide pages to the study-page
+   standard (soft surfaces with a small radius like the study
+   feedback panels, gold-accented notes/scores, calmer tables).
+   Colours go through --ds-* tokens so dark mode flips
+   automatically. ---------- */
+.note{padding:15px 17px;background:var(--ds-track);border-left:5px solid var(--ds-gold);border-radius:0 14px 14px 0;color:var(--ds-ink);font-size:13.5px;line-height:1.8}
+.score{padding:18px;background:var(--ds-track);border-radius:16px}
+.score b{color:var(--ds-blue)}
+.step{background:var(--ds-surface);border-radius:14px}
+.card{background:var(--ds-surface);border-radius:16px;padding:17px}
+th{background:var(--ds-track);color:var(--ds-navy-700)}
+th,td{border-color:var(--ds-line-soft);padding:12px 10px}
+.cta{border-radius:14px}
+.cta.primary{background:linear-gradient(180deg,var(--ds-blue),var(--ds-navy-700))}
+.cta.secondary{background:var(--ds-track);color:var(--ds-ink)}
+.related a{padding:15px 4px}
+details{padding:14px 0}
+summary{min-height:44px;display:flex;align-items:center}
+@media(hover:hover){
+  .related a{transition:background .15s ease,padding-left .15s ease}
+  .related a:hover{background:var(--ds-track);padding-left:10px}
+  .cta.primary:hover{filter:brightness(1.07)}
+}
+@media(prefers-reduced-motion:reduce){.related a{transition:none}.related a:hover{padding-left:4px}}
