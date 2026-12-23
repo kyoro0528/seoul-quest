@@ -689,3 +689,46 @@ body.home-design .ss-toggle.is-paused .ss-icon-pause{display:none}
   body.home-design .ss-slide.is-active img{animation:none}
   body.home-design .ss-dot{transition:none}
 }
+/* ---------- v163: hero glow, parallax-ready media, gold heading ---------- */
+body.home-design #home .dashboard{isolation:isolate}
+body.home-design #home .dashboard>*:not(.hero-media):not(.hero-credit):not(.scroll-cue){position:relative;z-index:1}
+body.home-design #home .dashboard::before,
+body.home-design #home .dashboard::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+}
+body.home-design #home .dashboard::before{
+  width:min(62vw,640px);aspect-ratio:1;top:-18%;right:-12%;
+  background:
+    radial-gradient(circle,rgba(239,212,147,.30) 0%,rgba(194,160,84,.16) 34%,rgba(194,160,84,0) 68%);
+  animation:heroGlowDrift 16s ease-in-out infinite alternate;
+}
+body.home-design #home .dashboard::after{
+  width:min(54vw,520px);aspect-ratio:1;left:-14%;bottom:-24%;
+  background:
+    radial-gradient(circle,rgba(96,150,205,.24) 0%,rgba(30,91,158,.13) 38%,rgba(30,91,158,0) 70%);
+  animation:heroGlowDrift 20s ease-in-out infinite alternate-reverse;
+}
+@keyframes heroGlowDrift{
+  from{transform:translate3d(0,0,0) scale(1);opacity:.82}
+  to{transform:translate3d(-4%,5%,0) scale(1.12);opacity:1}
+}
+body.home-design #home .dashboard.hero-anim-paused::before,
+body.home-design #home .dashboard.hero-anim-paused::after,
+body.home-design #home .dashboard.hero-anim-paused .site-intro h1 .h1-ko{animation-play-state:paused}
+body.home-design #home .hero-media{transform-origin:center}
+body.home-design #home .dashboard.hero-parallax .hero-media{will-change:transform}
+body.home-design #home .site-intro h1{text-shadow:0 2px 24px rgba(4,14,26,.45)}
+body.home-design #home .site-intro h1 .h1-ko{
+  background:linear-gradient(100deg,var(--hd-gold-lt) 20%,#FFF6DC 42%,var(--hd-gold) 62%,var(--hd-gold-lt) 82%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:heroGoldSheen 9s ease-in-out infinite alternate;
+}
+@keyframes heroGoldSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+body.home-design #home .site-intro .eyebrow{box-shadow:0 0 0 1px rgba(239,212,147,.12),0 6px 24px rgba(194,160,84,.16)}
+@media (prefers-reduced-motion:reduce){
+  body.home-design #home .dashboard::before,
+  body.home-design #home .dashboard::after,
+  body.home-design #home .site-intro h1 .h1-ko{animation:none}
+}
