@@ -1,9 +1,9 @@
-const CACHE_NAME = 'topik-study-v172';
+const CACHE_NAME = 'topik-study-v173';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=40', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=3',
   '/korea-travel-preparation', '/travel-preparation.js',
-  '/seoul-subway-guide', '/seoul-subway-guide.css?v=3', '/seoul-subway-map.js?v=1', '/seoul-subway-guide.js',
+  '/seoul-subway-guide', '/seoul-subway-guide.css?v=4', '/seoul-subway-map.js?v=2', '/seoul-subway-guide.js',
   '/seoul-airport-access', '/seoul-airport-access.css?v=1', '/seoul-airport-access.js?v=1',
   '/korea-travel-tips', '/korea-travel-tips.css?v=1', '/korea-travel-tips.js?v=1',
   '/seoul-seasons', '/seoul-seasons.css?v=1', '/seoul-seasons.js?v=1',
