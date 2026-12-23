@@ -13,3 +13,46 @@
 .phrase-search input{border:none;background:#EFEAE0;border-radius:0}
 .mini-check details{border-radius:0}
 .travel-note{border-radius:0}
+
+/* ---------- v166 subway schematic map ---------- */
+.subway-map-tools{display:flex;gap:8px;align-items:center;margin:14px 0 10px;flex-wrap:wrap}
+.subway-map-tools button{min-height:44px;min-width:48px;border:none;background:#EFEAE0;color:#17456E;border-radius:0;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.subway-map-tools span{font-size:13px;color:#43586A}
+.subway-map-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#FAF8F3;padding:10px 4px}
+.subway-map-svg{display:block;height:auto}
+.subway-river{fill:#BFD9EA;opacity:.55}
+.subway-river-label{font-size:15px;fill:#17456E;font-weight:700}
+.subway-line{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.subway-hit{fill:transparent}
+.subway-dot{fill:#fff;stroke:#0B2239;stroke-width:2.4}
+.subway-label{font-size:14.5px;font-weight:700;fill:#0B2239;paint-order:stroke;stroke:#FAF8F3;stroke-width:3.5px;stroke-linejoin:round}
+.subway-station{cursor:pointer;outline:none}
+.subway-station:focus-visible .subway-dot{stroke:#C2A054;stroke-width:4}
+.subway-station.is-selected .subway-dot{fill:#C2A054;stroke:#0B2239;stroke-width:3}
+.subway-station.is-selected .subway-label{fill:#8A6D2F}
+.subway-map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-size:13.5px;font-weight:700;color:#0B2239}
+.subway-legend-item{display:inline-flex;align-items:center;gap:6px}
+.subway-legend-swatch{display:inline-block;width:22px;height:6px;border-radius:3px}
+.subway-map-info{background:#F7F3E9;padding:18px 20px;margin-top:6px}
+.subway-info-head{margin:0;font-size:20px}
+.subway-info-head strong{font-size:23px}
+.subway-info-head span[lang=ko]{color:#17456E;font-weight:800}
+.subway-info-kana{font-size:13px;color:#5D7183}
+.subway-info-lines{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.subway-line-badge{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font-size:13px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.subway-map-info p{margin:8px 0}
+.subway-map-note{font-size:13.5px;color:#43586A}
+#subwayMapStatus{font-size:13px;color:#43586A;min-height:1.2em}
+html[data-theme="dark"] .subway-map-scroll{background:#0B1B2B}
+html[data-theme="dark"] .subway-label{fill:#E8EEF4;stroke:#0B1B2B}
+html[data-theme="dark"] .subway-dot{fill:#132A3F;stroke:#E8EEF4}
+html[data-theme="dark"] .subway-station.is-selected .subway-dot{fill:#C2A054;stroke:#E8EEF4}
+html[data-theme="dark"] .subway-station.is-selected .subway-label{fill:#EFD493}
+html[data-theme="dark"] .subway-river{fill:#17456E;opacity:.6}
+html[data-theme="dark"] .subway-river-label{fill:#8FBEEC}
+html[data-theme="dark"] .subway-map-legend{color:#E8EEF4}
+html[data-theme="dark"] .subway-map-info{background:#132A3F}
+html[data-theme="dark"] .subway-info-head span[lang=ko]{color:#8FBEEC}
+html[data-theme="dark"] .subway-info-kana,html[data-theme="dark"] .subway-map-note,html[data-theme="dark"] #subwayMapStatus,html[data-theme="dark"] .subway-map-tools span{color:#B9C9DA}
+html[data-theme="dark"] .subway-map-tools button{background:#1B3A56;color:#E8EEF4}
+@media (prefers-reduced-motion: reduce){.subway-map-svg *{transition:none!important;animation:none!important}}
