@@ -215,3 +215,18 @@ html[data-theme="dark"] .hub-card img{filter:saturate(.78) contrast(.96) brightn
   width:8px;height:8px;border-radius:2px;background:var(--ds-navy-700,var(--ds-blue));
 }
 .conclusion-points strong{color:var(--ds-ink)}
+
+/* ---------- v198: "next read" block at the end of travel pages ----------
+   Three curated picks with a one-line reason, replacing the flat
+   tail of the link list. Soft surface rows, no boxes. */
+.next-read-list{display:grid;gap:4px}
+.next-read-item{
+  display:flex;flex-direction:column;gap:2px;
+  min-height:44px;justify-content:center;
+  padding:14px 2px;text-decoration:none;
+  border-bottom:1px solid var(--ds-line-soft,var(--ds-line));
+}
+.next-read-item:last-child{border-bottom:0}
+.next-read-title{font-weight:700;color:var(--ds-ink);font-size:16.5px}
+.next-read-reason{color:var(--ds-muted);font-size:13.5px;line-height:1.7}
+.next-read-item:hover .next-read-title{text-decoration:underline;text-underline-offset:.18em}
