@@ -222,7 +222,11 @@
     if (clockTimer !== null) return;
     renderClock();
     clockTimer = setInterval(renderClock, 1000);
-    if (Date.now() - lastWeatherAt >= WEATHER_INTERVAL) fetchWeather();
+    if (Date.now() - lastWeatherAt >= WEATHER_INTERVAL) {
+      /* 初回表示を優先し、天気取得はアイドル時に回す（時計は即時表示） */
+      if (window.requestIdleCallback) requestIdleCallback(fetchWeather, { timeout: 3000 });
+      else setTimeout(fetchWeather, 1200);
+    }
     weatherTimer = setInterval(fetchWeather, WEATHER_INTERVAL);
   }
   function stopTimers() {
