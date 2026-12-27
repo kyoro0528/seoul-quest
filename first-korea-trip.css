@@ -1,0 +1,17 @@
+/* First Korea trip page (v199). Tokens only, dark-mode safe.
+   Hero photo band itself is travel-look.css (.first-hero there). */
+.sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.sign-grid article{background:var(--ds-track);border-radius:16px;padding:18px}
+.sign-grid strong{font-size:19px;color:var(--ds-ink)}
+.sign-grid p{font-weight:800;margin:8px 0;color:var(--ds-ink)}
+.sign-grid small{color:var(--ds-muted);line-height:1.7}
+@media(max-width:560px){.sign-grid{grid-template-columns:1fr}}
+.phrase-card{margin:12px 0;padding:18px;background:var(--ds-track);border-radius:16px}
+.phrase-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phrase-top p{margin:0;font-size:20px;font-weight:800;overflow-wrap:anywhere;color:var(--ds-ink)}
+.phrase-audio{flex:none;min-height:48px;min-width:48px;border:none;border-radius:10px;background:#17456E;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:10px 14px}
+.phrase-reading{font-size:13px;color:var(--ds-muted);margin:6px 0}
+.phrase-translation{margin:6px 0;font-weight:700;color:var(--ds-ink)}
+#speechStatus{color:var(--ds-muted);font-size:14px;min-height:1.4em}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ds-blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
