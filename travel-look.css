@@ -191,3 +191,27 @@ html[data-theme="dark"] .travel-hero::before{filter:saturate(.74) contrast(.96) 
 html[data-theme="dark"] .hub-card img{filter:saturate(.78) contrast(.96) brightness(.95)}
 .hub-grid .hub-card:nth-child(3n+2) img{aspect-ratio:4/3}
 .hub-grid .hub-card:nth-child(3n) img{aspect-ratio:21/10}
+
+/* ---------- v196: conclusion block at the top of travel pages ----------
+   One shared "まず結論" panel right after the hero: a soft surface
+   with a navy edge, either a short table or a points list. */
+.travel-section.conclusion{padding-top:30px}
+.conclusion-panel{
+  background:var(--ds-surface);border-radius:18px;
+  box-shadow:inset 3px 0 0 var(--ds-navy-700,var(--ds-blue));
+  padding:20px 20px 14px;
+}
+.conclusion-panel h2{font-size:20px;margin:0 0 12px;padding-left:0}
+.conclusion-panel .table-wrap{padding:0;border-radius:12px}
+.conclusion-table{font-size:14.5px}
+.conclusion-table th,.conclusion-table td{padding:9px 10px;text-align:left;vertical-align:top}
+.conclusion-table tr.is-recommended td{font-weight:700}
+.conclusion-points{list-style:none;margin:0;padding:0}
+.conclusion-points li{
+  position:relative;padding:7px 0 7px 20px;line-height:1.8;
+}
+.conclusion-points li::before{
+  content:"";position:absolute;left:2px;top:17px;
+  width:8px;height:8px;border-radius:2px;background:var(--ds-navy-700,var(--ds-blue));
+}
+.conclusion-points strong{color:var(--ds-ink)}
