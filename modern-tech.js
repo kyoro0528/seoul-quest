@@ -207,11 +207,11 @@ window.TopikModernTech = (() => {
   function renderThemeButton() {
     if (!themeButton) return;
     const setting = themeSetting();
-    const label = setting === 'dark' ? '🌙 ダーク'
-      : setting === 'light' ? '☀️ ライト' : '🌗 自動';
-    themeButton.textContent = label;
+    const name = setting === 'dark' ? 'ダーク' : setting === 'light' ? 'ライト' : '自動';
+    const icon = setting === 'dark' ? '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' : setting === 'light' ? '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';
+    themeButton.innerHTML = icon + ' ' + name;
     themeButton.setAttribute('aria-label',
-      '表示テーマ: ' + label.replace(/^\S+\s/, '') + '（タップで切り替え）');
+      '表示テーマ: ' + name + '（タップで切り替え）');
   }
   function installThemeToggle() {
     try {

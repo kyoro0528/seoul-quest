@@ -77,7 +77,7 @@ signs.forEach(s=>signPlaces.forEach(p=>reading.push([`${p[0]} ${s[0]}`,`${p[1]}$
 for(let i=0;i<20;i++){const d=days[i%5],act=[['도서관에 갑니다.','図書館へ行きます'],['친구를 만납니다.','友達に会います'],['운동을 합니다.','運動します'],['한국어를 공부합니다.','韓国語を勉強します']][i%4];reading.push([`${d[0]}에 ${act[0]}`,`${d[1]}曜日に${act[1]}`,`${d[1]}曜日に${act[1]}`,`${d[0]}에 ${act[0]}`,`曜日「${d[0]}」と行動「${act[0]}」が一致します。`])}
 for(let i=0;chapters['topik-reading'].q.length<100;i++){const x=reading[i],a=reading[(i+31)%100],b=reading[(i+67)%100];add(chapters['topik-reading'],Q(`rr${String(i+1).padStart(3,'0')}`,x[0],'',x[1],x[2],[[x[3],'',x[2],1],[a[3],'',a[2],0],[b[3],'',b[2],0]],`正解理由：${x[4]}\n他の選択肢：「${a[2]}」「${b[2]}」は、本文の曜日・時刻・行動のいずれかが一致しません。`,false,'案内や短文の内容に合う文を選ぼう'))}
 
-for(let i=0;chapters['topik-listening'].q.length<100;i++){const w=words[i],a=words[(i+37)%words.length],b=words[(i+73)%words.length];add(chapters['topik-listening'],Q(`rl${String(i+1).padStart(3,'0')}`,w[0],w[1],w[2],`「${w[2]}」と聞こえました`,[[w[0],w[1],w[2],1],[a[0],a[1],a[2],0],[b[0],b[1],b[2],0]],`正解理由：音声の「${w[0]}」は「${w[2]}」という意味です。\n他の選択肢：「${a[0]}」は「${a[2]}」、「${b[0]}」は「${b[2]}」なので、聞こえた語と意味が違います。`,true,'🔊を押して、聞こえた表現を選ぼう'))}
+for(let i=0;chapters['topik-listening'].q.length<100;i++){const w=words[i],a=words[(i+37)%words.length],b=words[(i+73)%words.length];add(chapters['topik-listening'],Q(`rl${String(i+1).padStart(3,'0')}`,w[0],w[1],w[2],`「${w[2]}」と聞こえました`,[[w[0],w[1],w[2],1],[a[0],a[1],a[2],0],[b[0],b[1],b[2],0]],`正解理由：音声の「${w[0]}」は「${w[2]}」という意味です。\n他の選択肢：「${a[0]}」は「${a[2]}」、「${b[0]}」は「${b[2]}」なので、聞こえた語と意味が違います。`,true,'音声ボタンを押して、聞こえた表現を選ぼう'))}
 
 window.roadmapLevelName=levelName;
 window.roadmapSessionId=(c,n)=>`${c.id}-session-${n+1}`;

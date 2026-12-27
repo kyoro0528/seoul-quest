@@ -82,7 +82,7 @@
       spotsBox.append(spotsHead, spotsList);
     }
     const play = document.createElement('button'); play.type = 'button'; play.className = 'phrase-audio';
-    play.textContent = '🔊 駅名を聞く'; play.setAttribute('aria-label', ko + '역の音声を聞く');
+    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 駅名を聞く'; play.setAttribute('aria-label', ko + '역の音声を聞く');
     play.onclick = () => speak(ko);
     info.append(head, badges, noteP, spotsBox, play);
   }
