@@ -870,3 +870,76 @@ body .score small{font-size:17px}
 @media (prefers-reduced-motion:reduce){
   .rv-item{opacity:1;transform:none;transition:none}
 }
+
+/* ---------- v190: magazine rhythm ----------
+   Anti-uniformity pass (KYO, 2026-12-27: less AI-looking).
+   Equal spacing, equal cards and gold everywhere read as
+   generated. This layer adds editorial contrast instead:
+   - sections breathe unevenly: big air before a heading,
+     tight space after it (proximity), related blocks closer;
+   - heading hierarchy widens (h2 larger, h3 quieter), eyebrows
+     become plain wide-tracked labels without pill backgrounds;
+   - lead cards grow (first purpose row, first hub card) and
+     photo heights alternate instead of repeating one ratio;
+   - gold retreats to a few accents: card top rules, audio
+     buttons and heading bars go flat navy / hairline.
+   Colors via --ds-* tokens only, so dark mode follows. Study
+   screens keep the v149 sizes; only line-height of prose is
+   touched there. No layout shift: sizes are static CSS. */
+
+/* type hierarchy + prose */
+body .eyebrow{letter-spacing:.22em;font-size:11px}
+body h2{letter-spacing:.01em}
+body h3{letter-spacing:.02em}
+body .content p,body .travel-section p{line-height:1.9}
+body .section-lead,body .stats-lead,body .bento-lead{line-height:1.85}
+
+/* section rhythm: air before, tight after */
+body .home-group{padding:46px 0 30px}
+body .home-group h2,body .purpose-nav h2{margin:0 0 12px}
+body .page>.content>section{padding-top:46px;padding-bottom:26px}
+body .travel-section{padding-top:56px;padding-bottom:14px}
+body .travel-section h2{font-size:clamp(24px,5vw,29px);margin:0 0 14px}
+body .travel-section h3{font-size:17px;margin:30px 0 8px}
+body .travel-section>p:first-of-type{font-size:16.5px}
+body .stats-band,body .bento{padding-top:52px}
+
+/* heading bars and eyebrows: flat navy, no pill fill */
+body.home-design .menu-screen h2:before,
+body.home-design .purpose-nav h2:before,
+body.home-design .home-group h2:before,
+body.home-design .stats-band h2:before,
+body.home-design .bento h2:before{background:var(--ds-navy-700);width:3px}
+body.home-design .eyebrow{background:transparent;padding-left:0;padding-right:0}
+
+/* purpose rows: lead story bigger, photo heights alternate */
+@media(min-width:768px){
+  body.home-design #home .purpose-grid a:first-child .p-photo{min-height:230px}
+  body.home-design #home .purpose-grid a:nth-child(3) .p-photo{min-height:140px}
+  body.home-design #home .purpose-grid a:first-child strong{font-size:20px}
+}
+
+/* hub: first card is the cover story */
+@media(min-width:768px){
+  body .hub-grid .hub-card:first-child{grid-column:1/-1}
+  body .hub-grid .hub-card:first-child img,
+  body .hub-grid .hub-card:first-child .hub-thumb-map{aspect-ratio:21/9}
+  body .hub-grid .hub-card:first-child strong{font-size:19px}
+}
+
+/* gold retreat: hairlines and flat navy instead of gold rules */
+body .sign-grid article,body .phrase-card,body .hub-card{
+  box-shadow:inset 0 1px 0 var(--ds-line);
+}
+body .phrase-audio{background:var(--ds-navy-700);box-shadow:none}
+body .travel-circ a[aria-current=page]{background:var(--ds-navy-700);box-shadow:none}
+body .travel-circ a.travel-circ-all{box-shadow:inset 0 0 0 1px var(--ds-line)}
+body .site-legal-footer{border-top:1px solid rgba(194,160,84,.35)}
+body .travel-hero{border-bottom:1px solid var(--ds-line)}
+
+@media(max-width:767px){
+  body .home-group{padding:38px 0 24px}
+  body .travel-section{padding-top:44px}
+  body .page>.content>section{padding-top:38px;padding-bottom:22px}
+  body .stats-band,body .bento{padding-top:42px}
+}
