@@ -742,3 +742,17 @@ body.home-design .travel-group-title::after{content:"";flex:1;height:1px;backgro
 body.home-design .travel-utility-card>span:first-child{color:#17456E;line-height:0}
 html[data-theme="dark"] body.home-design .travel-group-title{color:#E8EEF4}
 html[data-theme="dark"] body.home-design .travel-utility-card>span:first-child{color:#EFD493}
+
+/* ---------- v195: photos, less stock-photo ----------
+   Stock photos at one ratio and full saturation read as a
+   material catalogue. Tone the colour down a touch, vary
+   crop positions, and let captions carry concrete detail. */
+body.home-design .ss-slide img{filter:saturate(.86) contrast(.97) brightness(.99)}
+body.home-design #home .purpose-grid a>span.p-photo{filter:saturate(.84) contrast(.97)}
+body.home-design #home .purpose-grid a:nth-child(1)>span.p-photo{background-position:center 38%}
+body.home-design #home .purpose-grid a:nth-child(2)>span.p-photo{background-position:center 62%}
+body.home-design #home .purpose-grid a:nth-child(3)>span.p-photo{background-position:center 30%}
+body.home-design #home .purpose-grid a:nth-child(4)>span.p-photo{background-position:center 70%}
+body.home-design .ss-caption .ss-sub{letter-spacing:.04em}
+html[data-theme="dark"] body.home-design .ss-slide img{filter:saturate(.78) contrast(.96) brightness(.94)}
+html[data-theme="dark"] body.home-design #home .purpose-grid a>span.p-photo{filter:saturate(.76) contrast(.96) brightness(.95)}

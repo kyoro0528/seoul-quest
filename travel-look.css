@@ -177,3 +177,17 @@ html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
   .hub-card,.travel-circ a{transition:none}
   .hub-card:hover,.travel-circ a:hover{transform:none}
 }
+
+/* ---------- v195: photos, less stock-photo ----------
+   Hero photos get the same slight desaturation as the top
+   page, crop positions vary by page, and hub thumbnails
+   alternate ratios instead of repeating 16/9. */
+.travel-hero::before{filter:saturate(.82) contrast(.97) brightness(.96)}
+html[data-theme="dark"] .travel-hero::before{filter:saturate(.74) contrast(.96) brightness(.92)}
+.subway-hero::before,.airport-hero::before,.shopping-hero::before{background-position:center 58%}
+.busan-hero::before,.jeju-hero::before,.seasons-hero::before{background-position:center 30%}
+.food-hero::before,.spots-hero::before,.mc-hero::before{background-position:center 66%}
+.hub-card img{filter:saturate(.86) contrast(.97)}
+html[data-theme="dark"] .hub-card img{filter:saturate(.78) contrast(.96) brightness(.95)}
+.hub-grid .hub-card:nth-child(3n+2) img{aspect-ratio:4/3}
+.hub-grid .hub-card:nth-child(3n) img{aspect-ratio:21/10}

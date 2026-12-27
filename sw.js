@@ -1,7 +1,7 @@
-const CACHE_NAME = 'topik-study-v194';
+const CACHE_NAME = 'topik-study-v195';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=37', '/korean-phrase-cards.css?v=40', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
-  '/travel-layout.css?v=3', '/travel-look.css?v=4', '/korea-travel-guide',
+  '/travel-layout.css?v=3', '/travel-look.css?v=5', '/korea-travel-guide',
   '/korea-travel-preparation', '/travel-preparation.js',
   '/seoul-subway-guide', '/seoul-subway-guide.css?v=4', '/seoul-subway-map.js?v=3', '/seoul-subway-guide.js',
   '/seoul-subway-transfer', '/seoul-subway-transfer.css?v=1', '/seoul-subway-transfer.js?v=2',
@@ -26,7 +26,7 @@ const CORE_FILES = [
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=2',
   '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=2',
-  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=2', '/home-design.css?v=13', '/seoul-live.js?v=6', '/design-system.css?v=10', '/modern-tech.js?v=4'
+  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=2', '/home-design.css?v=14', '/seoul-live.js?v=6', '/design-system.css?v=10', '/modern-tech.js?v=4'
 ];
 
 self.addEventListener('install', event => {
