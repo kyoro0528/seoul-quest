@@ -1,0 +1,27 @@
+/* Seoul subway transfer tips page (v185). Tokens only, dark-mode safe. */
+.transfer-hero{background:linear-gradient(135deg,#0B2239,#17456E);color:#F4EFE3;border-bottom:5px solid var(--ds-gold);border-radius:0 0 20px 20px}
+.transfer-hero h1{color:#fff}
+.transfer-hero .eyebrow{color:var(--ds-gold-lt);letter-spacing:.18em;font-weight:700;font-size:12px}
+.transfer-hero p[lang=ko]{color:var(--ds-gold-lt);font-size:20px;font-weight:700}
+.transfer-hero small{color:#C9D8E8}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:16px;background:var(--ds-track);padding:6px}
+.access-table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;color:var(--ds-ink)}
+.access-table th,.access-table td{padding:12px 14px;text-align:left;vertical-align:top;line-height:1.6}
+.access-table thead th{color:var(--ds-gold-dk);font-size:13px;letter-spacing:.06em;border-bottom:2px solid var(--ds-gold)}
+.access-table tbody th{white-space:nowrap}
+.access-table tbody tr+tr th,.access-table tbody tr+tr td{border-top:1px solid var(--ds-line-soft)}
+.sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.sign-grid article{background:var(--ds-track);border-radius:16px;padding:18px}
+.sign-grid strong{font-size:19px;color:var(--ds-ink)}
+.sign-grid p{font-weight:800;margin:8px 0;color:var(--ds-ink)}
+.sign-grid small{color:var(--ds-muted);line-height:1.7}
+@media(max-width:560px){.sign-grid{grid-template-columns:1fr}}
+.phrase-card{margin:12px 0;padding:18px;background:var(--ds-track);border-radius:16px}
+.phrase-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phrase-top p{margin:0;font-size:20px;font-weight:800;overflow-wrap:anywhere;color:var(--ds-ink)}
+.phrase-audio{flex:none;min-height:48px;min-width:48px;border:none;border-radius:10px;background:#17456E;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:10px 14px}
+.phrase-reading{font-size:13px;color:var(--ds-muted);margin:6px 0}
+.phrase-translation{margin:6px 0;font-weight:700;color:var(--ds-ink)}
+#speechStatus{color:var(--ds-muted);font-size:14px;min-height:1.4em}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ds-blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

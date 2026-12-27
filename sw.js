@@ -1,9 +1,10 @@
-const CACHE_NAME = 'topik-study-v184';
+const CACHE_NAME = 'topik-study-v185';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=36', '/korean-phrase-cards.css?v=40', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
-  '/travel-layout.css?v=3', '/travel-look.css?v=2', '/korea-travel-guide',
+  '/travel-layout.css?v=3', '/travel-look.css?v=3', '/korea-travel-guide',
   '/korea-travel-preparation', '/travel-preparation.js',
   '/seoul-subway-guide', '/seoul-subway-guide.css?v=4', '/seoul-subway-map.js?v=2', '/seoul-subway-guide.js',
+  '/seoul-subway-transfer', '/seoul-subway-transfer.css?v=1', '/seoul-subway-transfer.js?v=1',
   '/seoul-airport-access', '/seoul-airport-access.css?v=1', '/seoul-airport-access.js?v=1',
   '/korea-travel-tips', '/korea-travel-tips.css?v=1', '/korea-travel-tips.js?v=1',
   '/seoul-seasons', '/seoul-seasons.css?v=1', '/seoul-seasons.js?v=1',
@@ -18,7 +19,7 @@ const CORE_FILES = [
   '/', '/index.html', '/seoul-map.js', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=2', '/hero-glow.js?v=1', '/app-icon-192.png',
   '/app-icon-512.png', '/apple-touch-icon.png', '/cafe-scene.png',
   '/vocab.js', '/vocab-extra.js', '/vocab-level2.js',
-  '/study-explanations.js', '/roadmap-questions.js', '/mock-exam.js?v=43', '/mock-detail.js?v=7', '/result-viz.css?v=6', '/result-viz.js?v=2', '/exam-pdf.js', '/site-footer.js?v=87', '/back-to-top.js?v=1', '/audio-toggle.js?v=2', '/learning-storage.js', '/learning-bootstrap.js', '/topik1-vocabulary',
+  '/study-explanations.js', '/roadmap-questions.js', '/mock-exam.js?v=43', '/mock-detail.js?v=7', '/result-viz.css?v=6', '/result-viz.js?v=2', '/exam-pdf.js', '/site-footer.js?v=88', '/back-to-top.js?v=1', '/audio-toggle.js?v=2', '/learning-storage.js', '/learning-bootstrap.js', '/topik1-vocabulary',
   '/topik1-solving-tips', '/topik1-practice', '/topik1-grammar', '/topik1-reading',
   '/topik1-listening', '/topik-guide', '/topik1-exam-results', '/exam-results.js?v=2', '/study-guides.css?v=7', '/next-learning.css?v=2', '/topik-schedule-2027', '/speaking-practice', '/speaking-phrases.js?v=1', '/speaking-practice.js?v=2', '/speaking-practice.css?v=3',
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',

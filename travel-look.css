@@ -52,6 +52,7 @@ html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
 
 /* per-page hero photos (subject verified on Pexels, 2026-12-23) */
 .subway-hero{--hero-photo:url('https://images.pexels.com/photos/19271594/pexels-photo-19271594.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.transfer-hero{--hero-photo:url('https://images.pexels.com/photos/31826590/pexels-photo-31826590.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .airport-hero{--hero-photo:url('https://images.pexels.com/photos/32211620/pexels-photo-32211620.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .tips-hero{--hero-photo:url('https://images.pexels.com/photos/31414671/pexels-photo-31414671.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .seasons-hero{--hero-photo:url('https://images.pexels.com/photos/32133726/pexels-photo-32133726.jpeg?auto=compress&cs=tinysrgb&w=1200')}
