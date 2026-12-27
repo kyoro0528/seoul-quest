@@ -67,6 +67,7 @@ html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
 .is-hero{--hero-photo:url('https://images.pexels.com/photos/32001107/pexels-photo-32001107.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .prep-hero{--hero-photo:url('https://images.pexels.com/photos/31909231/pexels-photo-31909231.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .phrase-hero{--hero-photo:url('https://images.pexels.com/photos/13679285/pexels-photo-13679285.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.first-hero{--hero-photo:url('https://images.pexels.com/photos/24498505/pexels-photo-24498505.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 
 /* ---------- hub / in-page nav ---------- */
 .travel-hub{gap:12px;padding:22px 24px 6px}
@@ -184,7 +185,7 @@ html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
    alternate ratios instead of repeating 16/9. */
 .travel-hero::before{filter:saturate(.82) contrast(.97) brightness(.96)}
 html[data-theme="dark"] .travel-hero::before{filter:saturate(.74) contrast(.96) brightness(.92)}
-.subway-hero::before,.airport-hero::before,.shopping-hero::before{background-position:center 58%}
+.subway-hero::before,.airport-hero::before,.shopping-hero::before,.first-hero::before{background-position:center 58%}
 .busan-hero::before,.jeju-hero::before,.seasons-hero::before{background-position:center 30%}
 .food-hero::before,.spots-hero::before,.mc-hero::before{background-position:center 66%}
 .hub-card img{filter:saturate(.86) contrast(.97)}
