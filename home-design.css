@@ -659,13 +659,18 @@ body.home-design .ss-prev{left:16px}
 body.home-design .ss-next{right:16px}
 body.home-design .ss-arrow:hover{background:rgba(8,26,44,.66)}
 body.home-design .ss-dots{
-  position:absolute;right:24px;bottom:26px;z-index:4;display:flex;gap:8px;
+  position:absolute;right:16px;bottom:18px;z-index:4;display:flex;gap:2px;
 }
 body.home-design .ss-dot{
-  width:10px;height:10px;border-radius:999px;border:0;padding:0;cursor:pointer;
-  background:rgba(255,255,255,.45);transition:background .3s ease,transform .3s ease;
+  width:28px;height:28px;border-radius:999px;border:0;padding:0;cursor:pointer;
+  background:transparent;position:relative;
 }
-body.home-design .ss-dot.is-active{background:var(--hd-gold-lt);transform:scale(1.35)}
+body.home-design .ss-dot::before{
+  content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:999px;
+  background:rgba(255,255,255,.45);transform:translate(-50%,-50%);
+  transition:background .3s ease,transform .3s ease;
+}
+body.home-design .ss-dot.is-active::before{background:var(--hd-gold-lt);transform:translate(-50%,-50%) scale(1.35)}
 body.home-design .ss-toggle{
   position:absolute;top:14px;right:16px;z-index:4;
   width:44px;height:44px;border-radius:999px;border:1px solid rgba(239,212,147,.55);
@@ -681,13 +686,13 @@ body.home-design .ss-toggle.is-paused .ss-icon-pause{display:none}
   body.home-design .seoul-slider{aspect-ratio:4/3;max-height:none}
   body.home-design .ss-eyebrow{top:14px;left:16px}
   body.home-design .ss-caption{left:16px;bottom:34px}
-  body.home-design .ss-dots{right:16px;bottom:16px}
+  body.home-design .ss-dots{right:8px;bottom:8px}
   body.home-design .ss-arrow{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   body.home-design .ss-slide{transition:none}
   body.home-design .ss-slide.is-active img{animation:none}
-  body.home-design .ss-dot{transition:none}
+  body.home-design .ss-dot::before{transition:none}
 }
 /* ---------- v163: hero glow, parallax-ready media, gold heading ---------- */
 body.home-design #home .dashboard{isolation:isolate}
@@ -723,9 +728,7 @@ body.home-design #home .site-intro h1 .h1-ko{
   background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  animation:heroGoldSheen 9s ease-in-out infinite alternate;
 }
-@keyframes heroGoldSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
 body.home-design #home .site-intro .eyebrow{box-shadow:0 0 0 1px rgba(239,212,147,.12),0 6px 24px rgba(194,160,84,.16)}
 @media (prefers-reduced-motion:reduce){
   body.home-design #home .dashboard::before,

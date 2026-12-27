@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topik-study-v190';
+const CACHE_NAME = 'topik-study-v191';
 const CORE_FILES = [
   '/korean-phrase-cards', '/korean-phrase-cards.js?v=37', '/korean-phrase-cards.css?v=40', '/travel-phrase-search.js?v=36', '/travel-replies.js?v=34', '/travel-destinations.js?v=33',
   '/travel-layout.css?v=3', '/travel-look.css?v=4', '/korea-travel-guide',
@@ -17,7 +17,7 @@ const CORE_FILES = [
   '/korea-shopping-guide', '/korea-shopping-guide.css?v=1', '/korea-shopping-guide.js?v=2',
   '/seoul-model-course', '/seoul-model-course.css?v=1', '/seoul-model-course.js?v=2',
   '/incheon-suwon-guide', '/incheon-suwon-guide.css?v=1', '/incheon-suwon-guide.js?v=2',
-  '/', '/index.html', '/seoul-map.js?v=1', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=2', '/hero-glow.js?v=1', '/marquee-words.js?v=1', '/app-icon-192.png',
+  '/', '/index.html', '/seoul-map.js?v=1', '/seoul-map-background.svg', '/home-navigation.css?v=41', '/homepage-seo.css?v=2', '/seo-reference.css?v=2', '/manifest.webmanifest', '/favicon.svg', '/seoul-skyline.svg', '/seoul-skyline-hero.svg', '/mascot-hoya.svg', '/mascot-hoya-cheer.svg', '/mascot-hoya.js?v=1', '/card-tilt.js?v=1', '/seoul-slider.js?v=2', '/hero-glow.js?v=2', '/marquee-words.js?v=1', '/app-icon-192.png',
   '/app-icon-512.png', '/apple-touch-icon.png', '/cafe-scene.png',
   '/vocab.js', '/vocab-extra.js', '/vocab-level2.js',
   '/study-explanations.js', '/roadmap-questions.js?v=1', '/mock-exam.js?v=43', '/mock-detail.js?v=7', '/result-viz.css?v=6', '/result-viz.js?v=2', '/exam-pdf.js', '/site-footer.js?v=89', '/back-to-top.js?v=1', '/audio-toggle.js?v=3', '/learning-storage.js', '/learning-bootstrap.js', '/topik1-vocabulary',
@@ -26,7 +26,7 @@ const CORE_FILES = [
   '/dictation', '/dictation-items.js?v=1', '/dictation.js?v=1', '/dictation.css?v=3',
   '/shadowing', '/shadowing.js?v=1', '/shadowing.css?v=2',
   '/mistakes', '/mistakes.js?v=1', '/mistakes.css?v=2',
-  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=2', '/home-design.css?v=12', '/seoul-live.js?v=5', '/design-system.css?v=10', '/modern-tech.js?v=4'
+  '/study-plan', '/study-plan.js?v=1', '/study-plan.css?v=3', '/korea-map', '/korea-map.css?v=1', '/korea-map.js?v=2', '/home-design.css?v=13', '/seoul-live.js?v=5', '/design-system.css?v=10', '/modern-tech.js?v=4'
 ];
 
 self.addEventListener('install', event => {
