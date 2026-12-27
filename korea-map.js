@@ -94,7 +94,7 @@
   function phraseBlock(title, p, extra) {
     return '<div class="rc-block"><h3>' + esc(title) + '</h3>' +
       '<button type="button" class="phrase-btn" data-speak="' + esc(p.ko) + '" aria-label="「' + esc(p.ko) + '」を読み上げる">' +
-      '<span class="ko" lang="ko">' + esc(p.ko) + '</span><span class="listen">🔊 聞く</span></button>' +
+      '<span class="ko" lang="ko">' + esc(p.ko) + '</span><span class="listen"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 聞く</span></button>' +
       '<p class="rc-kana">' + esc(p.kana) + '</p>' +
       '<p class="rc-meaning">' + esc(p.meaning) + '</p>' +
       (extra ? '<p class="rc-standard">' + esc(extra) + '</p>' : '') +

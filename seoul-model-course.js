@@ -21,7 +21,7 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "phrase-audio";
-    btn.textContent = "🔊 聞く";
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.18em;flex:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 聞く';
     btn.setAttribute("aria-label", "韓国語を聞く：" + p.ja);
     btn.addEventListener("click", () => speak(p.ko));
     top.append(ko, btn);
