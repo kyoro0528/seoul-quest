@@ -69,6 +69,7 @@ html[data-theme="dark"] .travel-hero small{color:#DCE5EE}
 .phrase-hero{--hero-photo:url('https://images.pexels.com/photos/13679285/pexels-photo-13679285.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .first-hero{--hero-photo:url('https://images.pexels.com/photos/24498505/pexels-photo-24498505.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 .winter-hero{--hero-photo:url('https://images.pexels.com/photos/15431069/pexels-photo-15431069.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+.cashless-hero{--hero-photo:url('https://images.pexels.com/photos/7673847/pexels-photo-7673847.jpeg?auto=compress&cs=tinysrgb&w=1200')}
 
 /* ---------- hub / in-page nav ---------- */
 .travel-hub{gap:12px;padding:22px 24px 6px}
